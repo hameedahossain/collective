@@ -73,7 +73,17 @@ def inline(t):
     t = re.sub(r"\*\*\*(.+?)\*\*\*", r"<strong><em>\1</em></strong>", t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", t)
+    t = re.sub(r"\[\^(\d+)\]", r'<sup class="fn"><a href="#fn-\1" id="fnref-\1">\1</a></sup>', t)
     return t
+
+
+def footnotes(block, md):
+    items = []
+    for l in block.splitlines():
+        n, note = re.match(r"\[\^(\d+)\]:\s*(.*)", l).groups()
+        back = f' <a class="fn-back" href="#fnref-{n}" aria-label="Back to the text">↩</a>' if re.search(rf"\[\^{n}\](?!:)", md) else ""
+        items.append(f'<li id="fn-{n}">{inline(note)}{back}</li>')
+    return f'<section class="fnotes"><h2>Notes</h2><ol>{"".join(items)}</ol></section>'
 
 
 def markdown(md):
@@ -84,6 +94,12 @@ def markdown(md):
             continue
         if b in ("* * *", "***", "---"):
             out.append("<hr>")
+        elif b.startswith(("<div", "<figure")):
+            out.append(b)
+        elif re.match(r"\[\^\d+\]:", b):
+            out.append(footnotes(b, md))
+        elif b.startswith("> "):
+            out.append(f"<blockquote><p>{inline(b[2:])}</p></blockquote>")
         elif b.startswith("#"):
             out.append(f"<h2>{inline(b.lstrip('#').strip())}</h2>")
         elif all(l.startswith("- ") for l in b.splitlines()):
@@ -127,7 +143,7 @@ by_slug = {w["slug"]: w for w in writings}
 
 
 # ── Layout ──────────────────────────────────────────────────────────────────
-NAV = [("writings.html", "Writings"), ("timeline.html", "Life"), ("connections.html", "Her circle"), ("articles.html", "Articles"), ("interviews.html", "Interviews"),
+NAV = [("writings.html", "Writings"), ("timeline.html", "Life"), ("connections.html", "Her circle"), ("interviews.html", "Interviews"),
        ("books.html", "Books"), ("photos.html", "Photographs"), ("about.html", "About")]
 
 
@@ -182,7 +198,7 @@ def page(path, title, body, active="", description="", og_image=None, extra_head
         <p class="foot-name">Hameeda Hossain <span lang="bn">হামিদা হোসেন</span></p>
         <p class="muted">Writings are reproduced for study and remembrance; each page credits where a piece first appeared. Photographs are from her personal archive.</p>
       </div>
-      <ul><li><a href="{up}writings.html">Writings</a></li><li><a href="{up}timeline.html">Life &amp; times</a></li><li><a href="{up}connections.html">Her circle</a></li><li><a href="{up}articles.html">Newspaper articles</a></li><li><a href="{up}interviews.html">Interviews</a></li></ul>
+      <ul><li><a href="{up}writings.html">Writings</a></li><li><a href="{up}timeline.html">Life &amp; times</a></li><li><a href="{up}connections.html">Her circle</a></li><li><a href="{up}writings.html?kind=newspaper">Newspaper articles</a></li><li><a href="{up}interviews.html">Interviews</a></li></ul>
       <ul><li><a href="{up}books.html">Books</a></li><li><a href="{up}videos.html">Video &amp; audio</a></li><li><a href="{up}magazines.html">Magazines</a></li><li><a href="{up}photos.html">Photographs</a></li><li><a href="{up}about.html">About</a></li></ul>
     </div>
   </div>
@@ -267,15 +283,14 @@ for i, w in enumerate(writings):
     same = [x for x in writings if x["theme"] == w["theme"] and x["slug"] != w["slug"]][:4]
     prev_w = writings[i - 1] if i > 0 else None
     next_w = writings[i + 1] if i + 1 < len(writings) else None
-    overview = w.get("form") == "overview"
-    bits = [f'<span>{"Article by" if overview else "By"} <strong>{E(w["author"])}</strong></span>']
+    bits = [f'<span>By <strong>{E(w["author"])}</strong></span>']
     if w.get("date"):
         bits.append(f'<span>{E(w["date"])}</span>')
     if w.get("translator"):
         bits.append(f'<span>{E(w["translator"]) if w["translator"].startswith("Translated") else "Translated by " + E(w["translator"])}</span>')
     src = ""
     if w.get("publication"):
-        link = f' <a href="{E(w["source_url"])}" rel="noopener" target="_blank">{"Read the article at the journal" if overview else "Read the original"} ↗</a>' if w.get("source_url") else ""
+        link = f' <a href="{E(w["source_url"])}" rel="noopener" target="_blank">Read the original ↗</a>' if w.get("source_url") else ""
         verb = "" if re.match(r"(?i)(written|prepared|delivered|reprinted|bangla edition|syed|sahr|south asian|bdi)", w["publication"]) else "First published in "
         src = f'<p class="source-note">{verb}{E(w["publication"])}.{link}</p>'
     notes = ([E(w["author_note"])] if w.get("author_note") else []) + [E(n) for n in (w.get("editorial_notes") or [])]
@@ -326,7 +341,7 @@ def writing_row(w, prefix=""):
     text = " ".join([w["title"], w.get("publication") or "", w.get("summary", ""), w["theme"]]).lower()
     return entry(f"{prefix}writings/{w['slug']}.html", img["thumb"] if img else None, w.get("year"), w["title"], w["pub_short"],
                  w.get("summary", ""), [w["theme"], "বাংলা" if w["bn"] else ""],
-                 {"theme": slug(w["theme"]), "lang": "bn" if w["bn"] else "en", "text": text}, prefix=prefix,
+                 {"kind": "essay", "theme": slug(w["theme"]), "lang": "bn" if w["bn"] else "en", "text": text}, prefix=prefix,
                  thumb_class="" if img else f"motif t-{slug(w['theme'])}")
 
 
@@ -344,16 +359,6 @@ wv_section = f"""
   <ul class="cites">{''.join(f'<li>{E(t)}<span>{E(src)}</span></li>' for t, src in weavers['also'])}</ul>
   <p class="aside-note">See also <a href="writings/traditional-chakma-weaves.html">Traditional Chakma Weaves</a>, the <a href="timeline.html#d1970">Oxford years</a> in her timeline, and her supervisor <a href="connections.html#tapan-raychaudhuri">Tapan Raychaudhuri</a>.</p>
 </div></section>"""
-
-
-body = head("Writings", f"{len(writings)} essays, columns, talks and tributes. Each one notes where it first appeared.") + f"""
-<div class="wrap">
-  {toolbar('Search titles, publications, topics…', chips('theme', 'Theme', themes_present, theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
-  <ul class="list" data-filter-list>{''.join(writing_row(w) for w in writings)}</ul>
-  <p class="empty" data-empty>Nothing matches — try another word or clear a filter.</p>
-  <p class="aside-note">Scans of her newspaper columns are under <a href="articles.html">Articles</a>. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
-</div>{wv_section}"""
-page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain.")
 
 
 # ── Articles / interviews ───────────────────────────────────────────────────
@@ -393,14 +398,23 @@ def decades_of(items):
     return [(d, d) for d in sorted({it.get("decade") or decade(it.get("year")) for it in items} - {""})]
 
 
-arts = sort_entries(articles)
-body = head("Newspaper articles", "Her columns and op-eds as they appeared in print, in The Daily Star, Prothom Alo, New Age and other papers. Each opens as a scanned PDF.") + f"""
+# her newspaper articles sit in the same list as the other writings, newest first
+merged = [(ykey(w.get("date") or w.get("year")), 0, writing_row(w)) for w in writings]
+merged += [(ykey(a.get("year")), 1, archive_rows([{**a, "tag": "Newspaper article"}]).replace("<li data-item ", '<li data-item data-kind="newspaper" ', 1)) for a in articles]
+writings_list = "".join(h for *_, h in sorted(merged, key=lambda m: (m[0] == 0, -m[0], m[1])))
+body = head("Writings", f"{len(writings) + len(articles)} essays, columns, talks and tributes. Each one notes where it first appeared.") + f"""
 <div class="wrap">
-  {toolbar('Search articles…', chips('decade', 'Decade', decades_of(arts)), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
-  <ul class="list" data-filter-list>{archive_rows(arts)}</ul>
-  <p class="empty" data-empty>Nothing matches.</p>
-</div>"""
-page("articles.html", "Articles", body, active="articles.html", description="Newspaper articles by Hameeda Hossain, as published.")
+  {toolbar('Search titles, publications, topics…', chips('kind', 'Kind', [('essay', 'Essays and talks'), ('newspaper', 'Newspaper articles')]), chips('theme', 'Theme', themes_present, theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
+  <ul class="list" data-filter-list>{writings_list}</ul>
+  <p class="empty" data-empty>Nothing matches — try another word or clear a filter.</p>
+  <p class="aside-note">Newspaper articles open as scans of the printed page. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
+</div>{wv_section}"""
+page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain.")
+
+
+# the old Articles address still works
+page("articles.html", "Newspaper articles", head("Newspaper articles", "These now sit with her other <a href='writings.html?kind=newspaper'>writings</a>."), active="writings.html",
+     description="Newspaper articles by Hameeda Hossain, as published.", extra_head='<meta http-equiv="refresh" content="0; url=writings.html?kind=newspaper">')
 
 ivs = sort_entries(interviews)
 media_vals = sorted({(i.get("tag") or "").lower() for i in ivs} - {""})
@@ -624,7 +638,7 @@ body = f"""
   <div class="wrap"><a class="more" href="photos.html">All photographs →</a></div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><h2 class="section-title">Selected writings</h2><a class="more" href="writings.html">All {len(writings)} writings →</a></div>
+  <div class="section-head"><h2 class="section-title">Selected writings</h2><a class="more" href="writings.html">All {len(writings) + len(articles)} writings →</a></div>
   <div class="spread">
     {spread}
     <div class="side-col">{''.join(side)}</div>
@@ -647,7 +661,7 @@ body = f"""
 </div></section>
 
 <section class="section"><div class="wrap">
-  <div class="section-head"><h2 class="section-title">From the newspapers</h2><a class="more" href="articles.html">All articles →</a></div>
+  <div class="section-head"><h2 class="section-title">From the newspapers</h2><a class="more" href="writings.html?kind=newspaper">All articles →</a></div>
   <div class="clips">{clips}</div>
 </div></section>
 
@@ -675,6 +689,8 @@ if people:
     gchips = "".join(f'<button class="chip" type="button" data-cx-group="{k}" aria-pressed="false"><span class="sw" style="--gc:{c}"></span>{E(l)}</button>' for k, l, c in present)
     lists = ""
     for k, l, c in present:
+        if k == "family":  # the tree above already covers them
+            continue
         items = "".join(f'<li class="cx-person"><a href="#{E(p["id"])}" data-open="{E(p["id"])}"><span class="nm">{E(p["name"])}</span><span class="rl">{E(p["role"])}</span></a></li>' for p in people if p["group"] == k)
         lists += f'<section class="cx-group-list"><h3 style="--gc:{c}"><span class="sw"></span>{E(l)}</h3><ul class="cx-people">{items}</ul></section>'
     ids = {p["id"] for p in people}
@@ -682,9 +698,19 @@ if people:
     def fam_name(name, cid):
         return f'<a href="#{cid}" data-open="{cid}">{E(name)}</a>' if cid in ids else E(name)
 
-    def fam(n, cls=""):
-        """One person: name, partner, what they do, a link of their own, then their children."""
+    def face(name, photo):
+        """A photograph when we are certain who it shows; otherwise initials on the lattice."""
+        if photo:
+            return f'<span class="ft-face"><img src="assets/family/{photo}.jpg" alt="{E(name)}" width="120" height="120" loading="lazy"></span>'
+        parts = [x for x in name.replace("Dr. ", "").split() if x != "Judge"]
+        return f'<span class="ft-face motif" aria-hidden="true">{E(parts[0][0] + (parts[-1][0] if len(parts) > 1 else ""))}</span>'
+
+    def fam(n, cls="", level=1):
+        """One person: face, name, partner, what they do, a link of their own, then their children."""
         ext = n.get("link", "").startswith("http")
+        faces = face(n["name"], n.get("photo"))
+        if n.get("spouse") and (level == 0 or n.get("spouse_photo")):
+            faces += face(n["spouse"], n.get("spouse_photo"))
         h = f'<span class="ft-name">{fam_name(n["name"], n.get("circle"))}</span>'
         if n.get("spouse"):
             h += f'<span class="ft-with">with {fam_name(n["spouse"], n.get("spouse_circle"))}</span>'
@@ -692,14 +718,19 @@ if people:
             h += f'<span class="ft-role">{E(n["role"])}</span>'
         if n.get("link"):
             h += f'<a class="ft-link" href="{E(n["link"])}"{' target="_blank" rel="noopener"' if ext else ''}>{E(n["label"])}{' ↗' if ext else ''}</a>'
-        kids = f'<ul>{"".join(fam(k) for k in n["children"])}</ul>' if n.get("children") else ""
-        return f'<li class="{cls}"><div class="ft-card">{h}</div>{kids}</li>'
+        kids = ""
+        if n.get("children") and level < 2:
+            kids = f'<ul>{"".join(fam(k, level=level + 1) for k in n["children"])}</ul>'
+        elif n.get("children"):  # grandchildren: names only
+            h += f'<span class="ft-kids">{E(", ".join(k["name"] for k in n["children"]))}</span>'
+        return f'<li class="{cls}"><div class="ft-card"><span class="ft-faces">{faces}</span><div class="ft-text">{h}</div></div>{kids}</li>'
 
     tree = f"""
 <section class="ft" id="family-tree"><div class="wrap">
   <h2 class="section-title">Family tree</h2>
-  <ul class="ft-elders">{''.join(fam(n) for n in family['elders'])}</ul>
+  <ul class="ft-elders">{''.join(fam(n, level=0) for n in family['elders'])}</ul>
   <ul class="ft-siblings">{''.join(fam(n, 'ft-self' if n['name'] == 'Hameeda Hossain' else '') for n in family['siblings'])}</ul>
+  <p class="ft-credit">{E(family['credit'])}</p>
 </div></section>""" if family else ""
     body = f"""
 <section class="cx-hero"><div class="wrap">
@@ -722,7 +753,7 @@ if people:
   </div>
 </div></section>
 {tree}
-<section class="cx-all"><div class="wrap"><h2 class="section-title">Everyone on the map</h2>{lists}</div></section>
+<section class="cx-all"><div class="wrap"><h2 class="section-title">Everyone else on the map</h2>{lists}</div></section>
 <script type="application/json" id="people-data">{payload}</script>
 <script src="assets/connections.js?v={ver('assets/connections.js')}" defer></script>"""
     page("connections.html", "Her circle", body, active="connections.html", description="The people connected to Hameeda Hossain: family, friends, colleagues and collaborators.")

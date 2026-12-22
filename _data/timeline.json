@@ -609,6 +609,24 @@
   }
  },
  {
+  "year": 1983,
+  "date": "June 1983",
+  "title": "Paper on the Company's textile regulations",
+  "text": "“The Company's Controls over Textile Production” appeared in the Journal of the Asiatic Society of Bangladesh.",
+  "strand": "work",
+  "place": "",
+  "connection": "",
+  "source": "Offprint",
+  "confidence": "confirmed",
+  "image_hint": "",
+  "related_writing": "",
+  "related_slug": "",
+  "link": {
+   "href": "writings/the-companys-controls-over-textile-production.html",
+   "label": "Read the paper"
+  }
+ },
+ {
   "year": 1984,
   "date": "6 November 1984",
   "title": "Bangladesh ratifies CEDAW",
