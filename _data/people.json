@@ -279,8 +279,7 @@
   ],
   "related": [
    "abdur-razzaq",
-   "salma-sobhan",
-   "ashfaq-swapan"
+   "salma-sobhan"
   ],
   "source": "memories-of-my-encounters-with-anisuzzaman.md; memories-of-anisuzzaman-bn.md",
   "years": "1960s–2020"
@@ -555,11 +554,7 @@
     "verified": true
    }
   ],
-  "related": [
-   "shireen-huq",
-   "naila-kabeer",
-   "marty-chen"
-  ],
+  "related": [],
   "source": "the-challenge-of-citizenship-in-building-a-just-society-bdi.md; descriptions.json (Mittal Institute panel, 2021)",
   "years": "2011–2021"
  },
@@ -682,55 +677,9 @@
     "verified": true
    }
   ],
-  "related": [
-   "shireen-huq"
-  ],
+  "related": [],
   "source": "recollections-of-kormojibi-nari.md",
   "years": "1980s–"
- },
- {
-  "id": "shireen-huq",
-  "name": "Shireen Huq",
-  "group": "movement",
-  "role": "Women's-rights activist; co-founder of Naripokkho",
-  "connection": "Shireen Huq and Dr. Hossain were co-panellists at the Mittal South Asia Institute's 2021 Bangladesh at 50 conference, on a panel about women's empowerment moderated by Marty Chen.",
-  "works": [],
-  "links": [
-   {
-    "label": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Shireen_Huq",
-    "verified": true
-   }
-  ],
-  "related": [
-   "khushi-kabir",
-   "naila-kabeer",
-   "marty-chen"
-  ],
-  "source": "descriptions.json (Mittal Institute panel, 3 March 2021)",
-  "years": "2021"
- },
- {
-  "id": "naila-kabeer",
-  "name": "Naila Kabeer",
-  "group": "movement",
-  "role": "Social economist at the LSE",
-  "connection": "Naila Kabeer spoke with Dr. Hossain on the 2021 Bangladesh at 50 panel on women's empowerment at Harvard's Mittal South Asia Institute.",
-  "works": [],
-  "links": [
-   {
-    "label": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Naila_Kabeer",
-    "verified": true
-   }
-  ],
-  "related": [
-   "khushi-kabir",
-   "shireen-huq",
-   "marty-chen"
-  ],
-  "source": "descriptions.json (Mittal Institute panel, 3 March 2021)",
-  "years": "2021"
  },
  {
   "id": "kamla-bhasin",
@@ -1210,29 +1159,6 @@
   "years": "2017–2019"
  },
  {
-  "id": "imtiaz-ahmed",
-  "name": "Imtiaz Ahmed",
-  "group": "co-authors",
-  "role": "Professor of international relations, Dhaka University",
-  "connection": "Imtiaz Ahmed edited Human Rights in Bangladesh: Past, Present and Future (2014), for which Dr. Hossain wrote Chapter 5, 'Human Rights in the Nation State'.",
-  "works": [
-   {
-    "label": "Human Rights in Bangladesh: Past, Present and Future",
-    "href": "books.html#human-rights-in-bangladesh-past-present-future"
-   }
-  ],
-  "links": [
-   {
-    "label": "Berkley Center, Georgetown University",
-    "url": "https://berkleycenter.georgetown.edu/people/imtiaz-ahmed",
-    "verified": true
-   }
-  ],
-  "related": [],
-  "source": "books.json; 05 Bio & CV/Bio – Professional Interests.docx",
-  "years": "2014"
- },
- {
   "id": "niaz-zaman",
   "name": "Niaz Zaman",
   "group": "co-authors",
@@ -1257,25 +1183,6 @@
   ],
   "source": "books.json",
   "years": "2012"
- },
- {
-  "id": "ashfaq-swapan",
-  "name": "Ashfaq Swapan",
-  "group": "co-authors",
-  "role": "Writer and journalist; translator",
-  "connection": "Ashfaq Swapan translated Dr. Hossain's remembrance of Anisuzzaman into Bangla.",
-  "works": [
-   {
-    "label": "আনিসুজ্জামানের সাথে দেখা-সাক্ষাতের স্মৃতি (Bangla)",
-    "href": "writings/memories-of-anisuzzaman-bn.html"
-   }
-  ],
-  "links": [],
-  "related": [
-   "anisuzzaman"
-  ],
-  "source": "memories-of-anisuzzaman-bn.md",
-  "years": ""
  },
  {
   "id": "cole-p-dodge",
@@ -1654,42 +1561,6 @@
   "years": "1963–2009"
  },
  {
-  "id": "tareque-masud",
-  "name": "Tareque Masud",
-  "group": "forum-and-friends",
-  "role": "Filmmaker of Muktir Gaan, Muktir Kotha and Narshundor",
-  "connection": "Dr. Hossain spoke at the launch of a bilingual volume on Tareque Masud's life, thanking its makers for recording a page of history. She remembered him and Catherine Masud for showing 1971 through the voices of young people and villagers rather than leaders.",
-  "works": [],
-  "links": [
-   {
-    "label": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Tareque_Masud",
-    "verified": true
-   }
-  ],
-  "related": [],
-  "source": "01 Writings/08 Tributes & Remembrances/Note of Thanks – Volume on Tareque's Life.docx; https://en.wikipedia.org/wiki/Tareque_Masud",
-  "years": "after 2011"
- },
- {
-  "id": "asaduzzaman-noor",
-  "name": "Asaduzzaman Noor",
-  "group": "forum-and-friends",
-  "role": "Actor and politician; former Minister of Cultural Affairs",
-  "connection": "Asaduzzaman Noor talked with Dr. Hossain about her life and work in a 2021 episode of the Desh TV programme Bela Obela Sarabela.",
-  "works": [],
-  "links": [
-   {
-    "label": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Asaduzzaman_Noor",
-    "verified": true
-   }
-  ],
-  "related": [],
-  "source": "interviews.json; descriptions.json; https://en.wikipedia.org/wiki/Asaduzzaman_Noor",
-  "years": "2021"
- },
- {
   "id": "km-subhan",
   "name": "Justice K. M. Subhan",
   "group": "ask-and-rights",
@@ -1835,28 +1706,6 @@
   ],
   "related": [],
   "source": "the-challenge-of-citizenship-in-building-a-just-society-bdi.md; 03 Interviews & Writings about HH/BDI Newsletter Interview – Questions (12 Mar 2021).docx",
-  "years": "2021"
- },
- {
-  "id": "marty-chen",
-  "name": "Martha (Marty) Chen",
-  "group": "scholarship",
-  "role": "Development scholar at Harvard; co-founder of WIEGO",
-  "connection": "Marty Chen moderated the March 2021 Harvard panel Bangladesh at 50: Women's Empowerment, where Dr. Hossain spoke alongside Shireen Huq, Naila Kabeer and Khushi Kabir.",
-  "works": [],
-  "links": [
-   {
-    "label": "Wikipedia",
-    "url": "https://en.wikipedia.org/wiki/Martha_Chen",
-    "verified": true
-   }
-  ],
-  "related": [
-   "shireen-huq",
-   "naila-kabeer",
-   "khushi-kabir"
-  ],
-  "source": "interviews.json; descriptions.json (Mittal South Asia Institute, 3 March 2021); https://en.wikipedia.org/wiki/Martha_Chen",
   "years": "2021"
  }
 ]

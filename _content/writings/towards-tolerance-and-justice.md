@@ -16,6 +16,7 @@ pull_quote: "Intolerance and violence cannot promise justice nor is it the way t
 translator: ""
 author_note: ""
 editorial_notes: []
+clipping: "articles/daily-star-2014-resurrect-humanist-values.pdf"
 archive_id: "R024"
 ---
 *Daily Star ‘s* annual review is usually a projection of expectations and challenges. As Bangladesh lives through a non-participated election, preceded by brutal violence and denial of all norms of human dignity, we cannot do more than raise concerns for 2014.

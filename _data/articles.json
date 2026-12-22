@@ -78,5 +78,113 @@
   "source": "The Daily Star · July 5, 2005",
   "tag": "PDF",
   "decade": "2000s"
+ },
+ {
+  "href": "articles/daily-star-2007-a-tribute-to-nurjehan-murshed.pdf",
+  "year": "2007",
+  "title": "A Tribute to Nurjehan Murshed",
+  "source": "The Daily Star · May 28, 2007",
+  "tag": "PDF",
+  "decade": "2000s",
+  "kind": "tribute"
+ },
+ {
+  "href": "articles/prothom-alo-2018-chiro-songramir-mohaprosthan.pdf",
+  "year": "2018",
+  "title": "চির সংগ্রামীর মহাপ্রস্থান",
+  "source": "Prothom Alo · February 13, 2018",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "tribute"
+ },
+ {
+  "href": "articles/kannyashishu-2017-grihosromikder-odhikar.pdf",
+  "year": "2017",
+  "title": "গৃহশ্রমিকদের অধিকার সুরক্ষায় করণীয়",
+  "source": "Kannyashishu (কন্যাশিশু) · September 2017",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "essay",
+  "theme": "Labour & Workers' Rights"
+ },
+ {
+  "href": "articles/ittefaq-2016-manobadhikar-o-gonotontro.pdf",
+  "year": "2016",
+  "title": "মানবাধিকার ও গণতন্ত্র প্রতিষ্ঠায় কাজ করে আসক",
+  "source": "Ittefaq · December 26, 2016",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "newspaper",
+  "theme": "Human Rights, Justice & Religion"
+ },
+ {
+  "href": "articles/prothom-alo-2013-poshak-sromikder-jibon.pdf",
+  "year": "2013",
+  "title": "পোশাকশ্রমিকদের জীবন এত মূল্যহীন নয়",
+  "source": "Prothom Alo · May 18, 2013",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "newspaper",
+  "theme": "Labour & Workers' Rights"
+ },
+ {
+  "href": "articles/prothom-alo-2012-police-ke-ki-sohingsho.pdf",
+  "year": "2012",
+  "title": "পুলিশকে কি সহিংস হতেই হয়?",
+  "source": "Prothom Alo · March 2012",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "newspaper",
+  "theme": "Human Rights, Justice & Religion"
+ },
+ {
+  "href": "articles/prothom-alo-2012-henoara-begumer-dirgho-songram.pdf",
+  "year": "2012",
+  "title": "হেনোয়ারা বেগমের দীর্ঘ সংগ্রাম",
+  "source": "Prothom Alo · September 8, 2012",
+  "tag": "PDF",
+  "decade": "2010s",
+  "kind": "newspaper",
+  "theme": "Human Rights, Justice & Religion"
+ },
+ {
+  "href": "articles/ask-25-years-manobadhikarer-sopokkhe.pdf",
+  "year": "",
+  "title": "মানবাধিকারের সপক্ষে: আইন ও সালিশ কেন্দ্র-এর অতীত কর্মকাণ্ড ও ভবিষ্যতের দৃষ্টি",
+  "source": "Foreword to Ain o Salish Kendra’s twenty-five-year volume, pp. 5–13",
+  "tag": "PDF",
+  "decade": "",
+  "kind": "report",
+  "theme": "Human Rights, Justice & Religion"
+ },
+ {
+  "href": "articles/on-narratives-of-war-crimes.pdf",
+  "year": "2004",
+  "title": "On Narratives of War Crimes",
+  "source": "Typescript with her corrections · about 2004",
+  "tag": "PDF",
+  "decade": "2000s",
+  "kind": "essay",
+  "theme": "1971, War & History"
+ },
+ {
+  "href": "articles/review-the-separation-of-east-pakistan.pdf",
+  "year": "",
+  "title": "Review: The Separation of East Pakistan, by Hasan Zaheer",
+  "source": "Typescript, signed · book published in 1994",
+  "tag": "PDF",
+  "decade": "",
+  "kind": "report",
+  "theme": "1971, War & History"
+ },
+ {
+  "href": "articles/journal-of-social-studies-constraints-on-cotton-textile-production.pdf",
+  "year": "1984",
+  "title": "Constraints on Development of Cotton Textile Production in Eighteenth Century Bengal",
+  "source": "The Journal of Social Studies, No. 24, Dhaka · April 1984",
+  "tag": "PDF",
+  "decade": "1980s",
+  "kind": "research",
+  "theme": "The Company Weavers"
  }
 ]
