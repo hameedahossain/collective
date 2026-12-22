@@ -9,6 +9,7 @@ source_url: "https://www.prothomalo.com/opinion/কবে-শ্রমিকে�
 source_status: "verified online"
 theme: "Labour & Workers' Rights"
 type: "op-ed/column"
+kind: "newspaper"
 language: "Bangla"
 summary: "Ten months after the Rana Plaza collapse and fifteen months after the Tazreen fire, Dr. Hossain sets out the death and injury toll and the plight of the injured and of orphaned children. She criticises delays and inadequate amounts in compensation, including the government committee's figure, which was set without trade-union input. She demands that brands, BGMEA, factory owners such as Tuba Group, and the government pay full compensation through the Rana Plaza Trust Fund."
 pull_quote: ""

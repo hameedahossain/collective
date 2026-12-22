@@ -40,6 +40,12 @@ photo_by = {p["slug"]: p for p in photos}
 THEMES = ["Gender & Development", "Violence Against Women", "Human Rights, Justice & Religion", "Democracy & Politics",
           "Labour & Workers' Rights", "1971, War & History", "The Company Weavers", "Crafts, Weaving & Heritage", "Tributes & Remembrances",
           "Speeches, Talks & Lectures", "Forewords, Prefaces & Reviews"]
+KINDS = [("newspaper", "Newspaper columns"), ("tribute", "Tributes"), ("speech", "Speeches and lectures"), ("essay", "Essays"),
+         ("report", "Reports and reviews"), ("research", "Research papers")]
+KIND_ONE = {"newspaper": "Newspaper column", "tribute": "Tribute", "speech": "Speech", "essay": "Essay", "report": "Report", "research": "Research paper"}
+# these three "themes" are really types of writing, so they lead to the Type filter instead
+TYPE_THEMES = {"Tributes & Remembrances": "tribute", "Speeches, Talks & Lectures": "speech", "Forewords, Prefaces & Reviews": "report"}
+theme_query = lambda t: f"kind={TYPE_THEMES[t]}" if t in TYPE_THEMES else f"theme={slug(t)}"
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
 
 
@@ -196,7 +202,7 @@ def page(path, title, body, active="", description="", og_image=None, extra_head
     <div class="foot-grid">
       <div>
         <p class="foot-name">Hameeda Hossain <span lang="bn">হামিদা হোসেন</span></p>
-        <p class="muted">Writings are reproduced for study and remembrance; each page credits where a piece first appeared. Photographs are from her personal archive.</p>
+        <p class="muted">Writings are reproduced for study and remembrance; each page credits where a piece first appeared. Photographs are from her personal archive unless credited.</p>
       </div>
       <ul><li><a href="{up}writings.html">Writings</a></li><li><a href="{up}timeline.html">Life &amp; times</a></li><li><a href="{up}connections.html">Her circle</a></li><li><a href="{up}writings.html?kind=newspaper">Newspaper articles</a></li><li><a href="{up}interviews.html">Interviews</a></li></ul>
       <ul><li><a href="{up}books.html">Books</a></li><li><a href="{up}videos.html">Video &amp; audio</a></li><li><a href="{up}magazines.html">Magazines</a></li><li><a href="{up}photos.html">Photographs</a></li><li><a href="{up}about.html">About</a></li></ul>
@@ -308,7 +314,7 @@ for i, w in enumerate(writings):
     body = f"""
 <article>
   <header class="reading-head"><div class="wrap">
-    <div class="crumbs"><a href="../writings.html">Writings</a> / <a href="../writings.html?theme={slug(w['theme'])}">{E(w['theme'])}</a></div>
+    <div class="crumbs"><a href="../writings.html">Writings</a> / <a href="../writings.html?{theme_query(w['theme'])}">{E(dict(KINDS)[w['kind']] if w['theme'] in TYPE_THEMES else w['theme'])}</a></div>
     <h1{langattr(w['title'])}>{E(w['title'])}</h1>
     {f'<p class="standfirst">{E(w.get("summary"))}</p>' if w.get('summary') and not w['bn'] else ''}
     <div class="byline">{''.join(bits)}</div>
@@ -336,28 +342,37 @@ for w in writings:
 themes_present = [(slug(t), t) for t in THEMES if slug(t) in theme_counts]
 
 
+kind_counts = {k: sum(1 for w in writings if w["kind"] == k) for k, _ in KINDS}
+kind_counts["newspaper"] += len(articles)
+
+
 def writing_row(w, prefix=""):
     img = theme_image(w["theme"], w["slug"])
     text = " ".join([w["title"], w.get("publication") or "", w.get("summary", ""), w["theme"]]).lower()
     return entry(f"{prefix}writings/{w['slug']}.html", img["thumb"] if img else None, w.get("year"), w["title"], w["pub_short"],
-                 w.get("summary", ""), [w["theme"], "বাংলা" if w["bn"] else ""],
-                 {"kind": "essay", "theme": slug(w["theme"]), "lang": "bn" if w["bn"] else "en", "text": text}, prefix=prefix,
+                 w.get("summary", ""), [KIND_ONE[w["kind"]], "" if w["theme"] in TYPE_THEMES else w["theme"], "বাংলা" if w["bn"] else ""],
+                 {"kind": w["kind"], "theme": slug(w["theme"]), "lang": "bn" if w["bn"] else "en", "text": text}, prefix=prefix,
                  thumb_class="" if img else f"motif t-{slug(w['theme'])}")
 
 
 wv_book = next(b for b in books if b["key"] == "company-weavers-of-bengal")
-wv_rows = entry("books.html#company-weavers-of-bengal", covers.get(wv_book["key"]), wv_book["year"], wv_book["title"].split(":")[0], "Oxford University Press",
-                "The book of her doctorate: how the Company organised cloth production in Bengal, and what it did to the weavers.", ["Book"], {}, thumb_class="")
-wv_rows += "".join(writing_row(w) for w in writings if w["theme"] == weavers["theme"])
-wv_rows = wv_rows.replace("<li data-item", "<li")
+
+
+def wv_item(href, cover, title, note):
+    img = f'<img src="{E(cover)}" alt="" loading="lazy">' if cover else f'<span class="motif t-{slug(weavers["theme"])}" aria-hidden="true"></span>'
+    return f'<li><a href="{E(href)}"><span class="wv-img">{img}</span><span class="wv-t">{E(title)}</span><span class="wv-n">{E(note)}</span></a></li>'
+
+
+wv_items = wv_item("books.html#company-weavers-of-bengal", covers.get(wv_book["key"]), wv_book["title"].split(":")[0], f"Book, {wv_book['year']}")
+wv_items += "".join(wv_item(f"writings/{w['slug']}.html", None, w["title"], f"Research paper, {w['year']}") for w in writings if w["theme"] == weavers["theme"])
 wv_section = f"""
-<section class="section weavers" id="company-weavers"><div class="wrap">
-  <h2 class="section-title">{E(weavers['theme'])}</h2>
-  <p class="lede">{E(weavers['intro'])}</p>
-  <ul class="list">{wv_rows}</ul>
-  <h3>Other papers from this research</h3>
-  <ul class="cites">{''.join(f'<li>{E(t)}<span>{E(src)}</span></li>' for t, src in weavers['also'])}</ul>
-  <p class="aside-note">See also <a href="writings/traditional-chakma-weaves.html">Traditional Chakma Weaves</a>, the <a href="timeline.html#d1970">Oxford years</a> in her timeline, and her supervisor <a href="connections.html#tapan-raychaudhuri">Tapan Raychaudhuri</a>.</p>
+<section class="weavers" id="company-weavers"><div class="wrap wv">
+  <div class="wv-text">
+    <h2>{E(weavers['theme'])}</h2>
+    <p>{E(weavers['intro'])}</p>
+    <details><summary>Other papers from this research</summary><ul class="cites">{''.join(f'<li>{E(t)}<span>{E(src)}</span></li>' for t, src in weavers['also'])}</ul></details>
+  </div>
+  <ul class="wv-items">{wv_items}</ul>
 </div></section>"""
 
 
@@ -400,15 +415,15 @@ def decades_of(items):
 
 # her newspaper articles sit in the same list as the other writings, newest first
 merged = [(ykey(w.get("date") or w.get("year")), 0, writing_row(w)) for w in writings]
-merged += [(ykey(a.get("year")), 1, archive_rows([{**a, "tag": "Newspaper article"}]).replace("<li data-item ", '<li data-item data-kind="newspaper" ', 1)) for a in articles]
+merged += [(ykey(a.get("year")), 1, archive_rows([{**a, "tag": "Newspaper column"}]).replace("<li data-item ", '<li data-item data-kind="newspaper" ', 1)) for a in articles]
 writings_list = "".join(h for *_, h in sorted(merged, key=lambda m: (m[0] == 0, -m[0], m[1])))
-body = head("Writings", f"{len(writings) + len(articles)} essays, columns, talks and tributes. Each one notes where it first appeared.") + f"""
+body = head("Writings", f"{len(writings) + len(articles)} newspaper columns, tributes, speeches, essays, reports and research papers. Each one notes where it first appeared.") + f"""{wv_section}
 <div class="wrap">
-  {toolbar('Search titles, publications, topics…', chips('kind', 'Kind', [('essay', 'Essays and talks'), ('newspaper', 'Newspaper articles')]), chips('theme', 'Theme', themes_present, theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
+  {toolbar('Search titles, publications, topics…', chips('kind', 'Type', KINDS, kind_counts), chips('theme', 'Theme', [x for x in themes_present if x[1] not in TYPE_THEMES], theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
   <ul class="list" data-filter-list>{writings_list}</ul>
   <p class="empty" data-empty>Nothing matches — try another word or clear a filter.</p>
   <p class="aside-note">Newspaper articles open as scans of the printed page. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
-</div>{wv_section}"""
+</div>"""
 page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain.")
 
 
@@ -510,7 +525,7 @@ page("archives.html", "Archives", body, description="Letters, documents and reco
 
 
 # ── Timeline ────────────────────────────────────────────────────────────────
-STRANDS = [("life", "Her life"), ("work", "Her work"), ("movement", "Movements"), ("history", "History")]
+STRANDS = [("life", "Her life"), ("work", "Her work"), ("history", "Major historical events")]
 tl_items, last_dec = [], None
 title_to_slug = {w["title"].lower(): w["slug"] for w in writings}
 for ev in timeline:
@@ -555,7 +570,7 @@ page("timeline.html", "A life in its times", body, active="timeline.html", descr
 
 # ── About ───────────────────────────────────────────────────────────────────
 credits = sorted({(re.sub(r"^\d+\.\s*", "", c["subject"]), c["credit_line"], c.get("commons_page", "")) for c in commons.values()})
-credit_html = ("<details class='credits' id='credits'><summary>Image credits</summary><p>Historical photographs are from Wikimedia Commons under the licences shown. All other photographs are from Hameeda Hossain's personal archive.</p><ul>" + "".join(
+credit_html = ("<details class='credits' id='credits'><summary>Image credits</summary><p>Historical photographs are from Wikimedia Commons under the licences shown. The portraits in Her circle are <a href='connections.html#credits'>credited there</a>. All other photographs are from Hameeda Hossain's personal archive.</p><ul>" + "".join(
     f'<li>{E(s)}: {E(cr)}{f" (<a href={chr(34)}{E(u)}{chr(34)} rel={chr(34)}noopener{chr(34)} target={chr(34)}_blank{chr(34)}>source</a>)" if u else ""}</li>' for s, cr, u in credits) + "</ul></details>") if credits else ""
 body = head("About Hameeda Hossain") + f"""
 <section class="section"><div class="wrap two-col">
@@ -615,7 +630,9 @@ for n, s in enumerate(NUMBERED, 1):
 tiles = []
 for s, t in themes_present:
     im = theme_image(t)
-    tiles.append(f'''<a class="theme-tile{'' if im else f' no-img motif t-{s}'}" href="writings.html?theme={s}">{f'<img src="{E(im["thumb"])}" alt="" loading="lazy">' if im else ''}<span class="tt-shade"></span><span class="tt-text"><span class="tt-name">{E(t)}</span><span class="tt-n">{'Book and papers' if t == weavers['theme'] else f"{theme_counts[s]} {'piece' if theme_counts[s] == 1 else 'pieces'}"}</span></span></a>''')
+    n = kind_counts[TYPE_THEMES[t]] if t in TYPE_THEMES else theme_counts[s]
+    name = dict(KINDS)[TYPE_THEMES[t]] if t in TYPE_THEMES else t
+    tiles.append(f'''<a class="theme-tile{'' if im else f' no-img motif t-{s}'}" href="writings.html?{theme_query(t)}">{f'<img src="{E(im["thumb"])}" alt="" loading="lazy">' if im else ''}<span class="tt-shade"></span><span class="tt-text"><span class="tt-name">{E(name)}</span><span class="tt-n">{'Book and papers' if t == weavers['theme'] else f"{n} {'piece' if n == 1 else 'pieces'}"}</span></span></a>''')
 
 film = [p for p in photos if p["slug"] != "portrait"][:12]
 filmstrip = "".join(f'<figure><img src="assets/photos/thumbs/{p["slug"]}.jpg" alt="{E(p["caption"])}" loading="lazy"><figcaption>{E(p.get("year"))}</figcaption></figure>' for p in film)
@@ -683,15 +700,27 @@ if people:
     for p in people:
         p["works"] = [w for w in p.get("works", []) if valid(w["href"])]
         p["links"] = [l for l in p.get("links", []) if l.get("verified", True)]
+    pcred = load("photo_credits.json", {})
+    for p in people:
+        p["photo"] = p["id"] in pcred
     payload = json.dumps({"groups": [{"key": k, "label": l, "color": c} for k, l, c in present],
-                          "people": [{k: p.get(k) for k in ("id", "name", "group", "role", "connection", "works", "links", "related", "years")} for p in people]},
+                          "people": [{k: p.get(k) for k in ("id", "name", "group", "role", "connection", "works", "links", "related", "years", "photo")} for p in people]},
                          ensure_ascii=False).replace("</", "<\\/")
     gchips = "".join(f'<button class="chip" type="button" data-cx-group="{k}" aria-pressed="false"><span class="sw" style="--gc:{c}"></span>{E(l)}</button>' for k, l, c in present)
     lists = ""
+
+    def initials(name):
+        parts = [x for x in name.replace("Dr. ", "").replace("Justice ", "").split() if x != "Judge" and not x.startswith("(")]
+        return parts[0][0] + (parts[-1][0] if len(parts) > 1 else "")
+
+    def mini(p):
+        return (f'<img class="cx-face" src="assets/people/s/{p["id"]}.jpg" alt="" width="52" height="52" loading="lazy">' if p["photo"]
+                else f'<span class="cx-face" aria-hidden="true">{E(initials(p["name"]))}</span>')
+
     for k, l, c in present:
         if k == "family":  # the tree above already covers them
             continue
-        items = "".join(f'<li class="cx-person"><a href="#{E(p["id"])}" data-open="{E(p["id"])}"><span class="nm">{E(p["name"])}</span><span class="rl">{E(p["role"])}</span></a></li>' for p in people if p["group"] == k)
+        items = "".join(f'<li class="cx-person"><a href="#{E(p["id"])}" data-open="{E(p["id"])}">{mini(p)}<span><span class="nm">{E(p["name"])}</span><span class="rl">{E(p["role"])}</span></span></a></li>' for p in people if p["group"] == k)
         lists += f'<section class="cx-group-list"><h3 style="--gc:{c}"><span class="sw"></span>{E(l)}</h3><ul class="cx-people">{items}</ul></section>'
     ids = {p["id"] for p in people}
 
@@ -701,9 +730,8 @@ if people:
     def face(name, photo):
         """A photograph when we are certain who it shows; otherwise initials on the lattice."""
         if photo:
-            return f'<span class="ft-face"><img src="assets/family/{photo}.jpg" alt="{E(name)}" width="120" height="120" loading="lazy"></span>'
-        parts = [x for x in name.replace("Dr. ", "").split() if x != "Judge"]
-        return f'<span class="ft-face motif" aria-hidden="true">{E(parts[0][0] + (parts[-1][0] if len(parts) > 1 else ""))}</span>'
+            return f'<span class="ft-face"><img src="assets/people/{photo}.jpg" alt="{E(name)}" width="120" height="120" loading="lazy"></span>'
+        return f'<span class="ft-face motif" aria-hidden="true">{E(initials(name))}</span>'
 
     def fam(n, cls="", level=1):
         """One person: face, name, partner, what they do, a link of their own, then their children."""
@@ -730,8 +758,27 @@ if people:
   <h2 class="section-title">Family tree</h2>
   <ul class="ft-elders">{''.join(fam(n, level=0) for n in family['elders'])}</ul>
   <ul class="ft-siblings">{''.join(fam(n, 'ft-self' if n['name'] == 'Hameeda Hossain' else '') for n in family['siblings'])}</ul>
-  <p class="ft-credit">{E(family['credit'])}</p>
 </div></section>""" if family else ""
+    pname = {p["id"]: p["name"] for p in people} | {"hameeda-hossain": "Hameeda Hossain", "fauzia-ahmed": "Fauzia Erfan Ahmed", "shaikh-shamsuddin": "Shaikh Shamsuddin"}
+
+    def out(url, text):
+        return f'<a href="{E(url)}" target="_blank" rel="noopener">{E(text)}</a>' if url else E(text)
+
+    def cred(k, c):
+        lic = f', {out(c.get("license_url"), c["license"])}' if c.get("license") else ""
+        return f'<li>{E(pname[k])}: {out(c.get("source"), c["credit"])}{lic}</li>'
+
+    order = sorted(pcred, key=lambda k: pname[k])
+    albums = {}
+    for k in order:
+        if pcred[k]["kind"] == "album":
+            albums.setdefault(pcred[k]["credit"], []).append(pname[k])
+    photo_credits = f"""
+<section class="wrap"><details class="credits" id="credits"><summary>Photo credits</summary>
+  <p>Portraits are cropped.</p>
+  <ul class="credit-list">{"".join(cred(k, pcred[k]) for k in order if pcred[k]["kind"] != "album")}</ul>
+  {"".join(f"<p>{E(', '.join(v))}: courtesy of {E(c)}.</p>" if c == "Zubaida Shaikh" else f"<p>{E(', '.join(v))}: from {E(c)}.</p>" for c, v in albums.items())}
+</details></section>"""
     body = f"""
 <section class="cx-hero"><div class="wrap">
   <h1 class="page-title">Her circle</h1>
@@ -753,7 +800,7 @@ if people:
   </div>
 </div></section>
 {tree}
-<section class="cx-all"><div class="wrap"><h2 class="section-title">Everyone else on the map</h2>{lists}</div></section>
+<section class="cx-all"><div class="wrap"><h2 class="section-title">Everyone else on the map</h2>{lists}</div></section>{photo_credits}
 <script type="application/json" id="people-data">{payload}</script>
 <script src="assets/connections.js?v={ver('assets/connections.js')}" defer></script>"""
     page("connections.html", "Her circle", body, active="connections.html", description="The people connected to Hameeda Hossain: family, friends, colleagues and collaborators.")

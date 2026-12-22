@@ -74,6 +74,10 @@
   ],
   "links": [
    {
+    "label": "Faculty profile, BRAC University",
+    "url": "https://www.bracu.ac.bd/about/people/dina-hossain"
+   },
+   {
     "label": "Global Learning (Bard / OSUN) faculty profile",
     "url": "https://ghea21.bard.edu/global-learning/faculty/all-faculty-profiles/dina-hossain.html",
     "verified": true
@@ -1363,7 +1367,7 @@
  },
  {
   "id": "father-akhund",
-  "name": "Judge Akhund",
+  "name": "Judge Abdullah Akhund",
   "group": "family",
   "role": "Her father; a judge in Sindh and Khairpur State",
   "connection": "Dr. Hossain's father served as a judge in towns across Sindh, among them Sukkur, Nawabshah, Shikarpur and Larkana, and later joined the judicial service of Khairpur State, where he heard cases arising from the Hur uprising of the early 1940s. He kept a diary, told the children adventure stories and folk tales, and wanted them to have a modern education, sending the six of them to convent and missionary schools in Karachi. In 1971 Dr. Hossain and her daughters lived with her parents in Karachi while Kamal Hossain was imprisoned.",
@@ -1504,7 +1508,7 @@
   "id": "rafiq-akhund",
   "name": "Rafiq Akhund",
   "group": "family",
-  "role": "Dr. Hossain's brother, two years her senior",
+  "role": "Dr. Hossain's brother, a year her senior",
   "connection": "Rafiq was the brother closest in age to Hameeda. They went to school in Karachi as children and travelled together to Karachi with their sisters days before Partition in 1947. In the winter of 1951 both entered the college essay competition that sent her to the New York Herald Tribune Forum in 1952.",
   "works": [
    {
@@ -1549,22 +1553,27 @@
   "id": "zeaul-huq",
   "name": "Zeaul Huq (Tulu)",
   "group": "forum-and-friends",
-  "role": "Friend from the New Values circle",
-  "connection": "Zeaul Huq, known as Tulu, belonged to the New Values circle that met at Khursheed and Erfan Ahmed's house. In January 1972 he met the Hossains on the tarmac when they flew back to Dhaka with Sheikh Mujibur Rahman, and took them to his house on Green Road.",
+  "role": "One of the founders of Forum",
+  "connection": "Zeaul Huq, known as Tulu, was a close friend from the New Values circle that met at Khursheed and Erfan Ahmed's house. In 1969 he helped found Forum, the weekly Dr. Hossain edited with Rehman Sobhan, and brought in its advertisers. In January 1972 he met the Hossains on the tarmac when they flew back to Dhaka with Sheikh Mujibur Rahman, and took them to his house.",
   "works": [
    {
     "label": "The Challenge of Citizenship in Building a Just Society",
     "href": "writings/the-challenge-of-citizenship-in-building-a-just-society-bdi.html"
    }
   ],
-  "links": [],
+  "links": [
+   {
+    "label": "Remembering Zeaul Huq, by Rehman Sobhan",
+    "url": "https://cpd.org.bd/?p=1691"
+   }
+  ],
   "related": [
    "rehman-sobhan",
    "kamal-hossain",
    "erfan-ahmed",
    "muyeedul-hasan"
   ],
-  "source": "the-challenge-of-citizenship-in-building-a-just-society-bdi.md; 04 Memoir/HH Memoir MSS 14 Sept.docx; 04 Memoir/Reference Materials/Other Materials/BDI HH Hyperlinks Jul 18.docx (Rehman Sobhan, 'The philosophy behind the publication of Forum')",
+  "source": "the-challenge-of-citizenship-in-building-a-just-society-bdi.md; 04 Memoir/HH Memoir MSS 14 Sept.docx; 04 Memoir/Reference Materials/Other Materials/BDI HH Hyperlinks Jul 18.docx (Rehman Sobhan, 'The philosophy behind the publication of Forum'); Hameeda Hossain Memoir Manuscript.docx; cpd.org.bd/?p=1691",
   "years": "1963–1972"
  },
  {

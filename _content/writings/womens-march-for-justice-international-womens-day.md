@@ -9,6 +9,7 @@ source_url: "https://www.thedailystar.net/op-ed/how-far-have-we-truly-come-78773
 source_status: "verified online"
 theme: "Gender & Development"
 type: "op-ed/column"
+kind: "newspaper"
 language: "English"
 summary: "Written for International Women's Day 2016 (theme 'Planet 50-50'). She acknowledges Bangladesh's MDG gains but asks whether they have freed women from forced marriage, dowry, domestic and sexual violence. She calls for reform of religion-based personal laws, criticises women MPs' silence on campus harassment, and urges a movement that takes account of class, religion, ethnicity and caste."
 pull_quote: "As we march together on March 8 and raise cheers for equality let us not forget the underlying causes of injustice in our society."

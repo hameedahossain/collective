@@ -9,6 +9,7 @@ source_url: "https://www.askbd.org/ask/2014/03/13/time-pay-workers-safety-forum-
 source_status: "probable – page posted 13 Mar 2014"
 theme: "Labour & Workers' Rights"
 type: "op-ed/column"
+kind: "essay"
 language: "English"
 summary: "Written ten months after the Rana Plaza collapse, this column demands fair and prompt compensation for workers killed or injured at Rana Plaza and Tazreen Fashions. It sets out casualty figures, the inadequate interim payments, the High Court-directed compensation committee and the gap between its rates and union demands based on ILO 121. It calls on brands, BGMEA, factory owners and the government to fund the Rana Plaza Trust Fund."
 pull_quote: "Those who have gained from this global trade must pay for its flaws."

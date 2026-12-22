@@ -91,7 +91,7 @@
     b.style.setProperty('--gc', gColor[p.group]);
     b.style.setProperty('--d', (reduce ? 0 : 0.25 + i * 0.025) + 's');
     var deg = p._a * 180 / Math.PI, right = Math.cos(p._a) >= 0;
-    b.innerHTML = '<span class="cx-dot">' + initials(p.name) + '</span><span class="cx-name">' + p.name + '</span>';
+    b.innerHTML = '<span class="cx-dot">' + (p.photo ? '<img src="assets/people/s/' + p.id + '.jpg" alt="">' : initials(p.name)) + '</span><span class="cx-name">' + p.name + '</span>';
     var lab = b.querySelector('.cx-name');
     lab.style.transform = right ? 'rotate(' + deg + 'deg) translate(var(--off), -50%)' : 'rotate(' + (deg + 180) + 'deg) translate(calc(-100% - var(--off)), -50%)';
     b.setAttribute('aria-label', p.name + ', ' + p.role);
@@ -107,7 +107,7 @@
   var core = stage.querySelector('.cx-core'), coreHTML = core ? core.innerHTML : '';
   function focus(id) {
     stage.classList.toggle('dim', !!id);
-    if (core) core.innerHTML = id ? '<span class="core-name">' + byId[id].name + '</span><span class="core-sub">' + byId[id].role + '</span>' : coreHTML;
+    if (core) core.innerHTML = id ? (byId[id].photo ? '<img class="core-face" src="assets/people/' + id + '.jpg" alt="" width="120" height="120">' : '') + '<span class="core-name">' + byId[id].name + '</span><span class="core-sub">' + byId[id].role + '</span>' : coreHTML;
     people.forEach(function (p) {
       var rel = id && (p.id === id || (byId[id].related || []).indexOf(p.id) >= 0 || (p.related || []).indexOf(id) >= 0);
       p._node.classList.toggle('on', !!rel);
@@ -130,6 +130,7 @@
     panel.innerHTML =
       '<button type="button" class="cx-close" aria-label="Close">×</button>' +
       '<p class="cx-group" style="--gc:' + g.color + '">' + esc(g.label) + (p.years ? ' · ' + esc(p.years) : '') + '</p>' +
+      (p.photo ? '<img class="cx-photo" src="assets/people/' + p.id + '.jpg" alt="' + esc(p.name) + '" width="120" height="120">' : '') +
       '<h2>' + esc(p.name) + '</h2><p class="cx-role">' + esc(p.role) + '</p>' +
       '<p class="cx-conn">' + esc(p.connection) + '</p>' +
       (works ? '<h3>Her work with them</h3><ul class="cx-list">' + works + '</ul>' : '') +
