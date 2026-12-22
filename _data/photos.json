@@ -110,6 +110,16 @@
   "source": "Downloads/HH Writings – Organised/04 Memoir (work in progress)/Photos for Memoir/HH-WELLESLEY/HH-WELESLEY Tower COurt079.jpg"
  },
  {
+  "slug": "at-wellesley-college",
+  "caption": "At Wellesley College",
+  "year": "1950s",
+  "decade": "1950s",
+  "place": "Wellesley, Massachusetts",
+  "w": 836,
+  "h": 880,
+  "source": "Downloads/HH Writings – Organised/04 Memoir (work in progress)/Photos for Memoir/HH-WELLESLEY/FLORENCE 1980_0047.jpg"
+ },
+ {
   "slug": "paris-1965-cafe",
   "caption": "Reading the papers in a Paris café",
   "year": "1965",
@@ -180,16 +190,6 @@
   "source": "Downloads/HH Writings – Organised/04 Memoir (work in progress)/Photos for Memoir/KH-FM 031.jpg"
  },
  {
-  "slug": "florence-1980",
-  "caption": "Florence",
-  "year": "1980",
-  "decade": "1980s",
-  "place": "Florence, Italy",
-  "w": 836,
-  "h": 880,
-  "source": "Downloads/HH Writings – Organised/04 Memoir (work in progress)/Photos for Memoir/HH-WELLESLEY/FLORENCE 1980_0047.jpg"
- },
- {
   "slug": "portrait",
   "caption": "Hameeda Hossain",
   "year": "",
@@ -197,6 +197,7 @@
   "place": "",
   "w": 1086,
   "h": 1448,
-  "source": "Desktop/hameeda hossain collective/photos/portraits/portrait.jpg"
+  "source": "Desktop/hameeda hossain collective/photos/portraits/portrait.jpg",
+  "credit": "Shahidul Alam"
  }
 ]

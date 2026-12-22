@@ -38,7 +38,7 @@ writing_art = load("writing_images.json", {})
 photo_by = {p["slug"]: p for p in photos}
 
 THEMES = ["Gender & Development", "Violence Against Women", "Human Rights, Justice & Religion", "Democracy & Politics",
-          "Labour & Workers' Rights", "1971, War & History", "Crafts, Weaving & Heritage", "Tributes & Remembrances",
+          "Labour & Workers' Rights", "1971, War & History", "The Company Weavers", "Crafts, Weaving & Heritage", "Tributes & Remembrances",
           "Speeches, Talks & Lectures", "Forewords, Prefaces & Reviews"]
 slug = lambda s: re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", "and")).strip("-")
 
@@ -253,6 +253,10 @@ def entry(href, thumb, year, title, source, summary, tags, data, prefix="", exte
   </a></li>"""
 
 
+weavers = load("weavers.json", {})
+family = load("family.json", {})
+
+
 # ── Writing pages ───────────────────────────────────────────────────────────
 def citation(w):
     pub = w.get("publication") or ""
@@ -263,20 +267,23 @@ for i, w in enumerate(writings):
     same = [x for x in writings if x["theme"] == w["theme"] and x["slug"] != w["slug"]][:4]
     prev_w = writings[i - 1] if i > 0 else None
     next_w = writings[i + 1] if i + 1 < len(writings) else None
-    bits = [f'<span>By <strong>{E(w["author"])}</strong></span>']
+    overview = w.get("form") == "overview"
+    bits = [f'<span>{"Article by" if overview else "By"} <strong>{E(w["author"])}</strong></span>']
     if w.get("date"):
         bits.append(f'<span>{E(w["date"])}</span>')
     if w.get("translator"):
         bits.append(f'<span>{E(w["translator"]) if w["translator"].startswith("Translated") else "Translated by " + E(w["translator"])}</span>')
     src = ""
     if w.get("publication"):
-        link = f' <a href="{E(w["source_url"])}" rel="noopener" target="_blank">Read the original ↗</a>' if w.get("source_url") else ""
+        link = f' <a href="{E(w["source_url"])}" rel="noopener" target="_blank">{"Read the article at the journal" if overview else "Read the original"} ↗</a>' if w.get("source_url") else ""
         verb = "" if re.match(r"(?i)(written|prepared|delivered|reprinted|bangla edition|syed|sahr|south asian|bdi)", w["publication"]) else "First published in "
         src = f'<p class="source-note">{verb}{E(w["publication"])}.{link}</p>'
     notes = ([E(w["author_note"])] if w.get("author_note") else []) + [E(n) for n in (w.get("editorial_notes") or [])]
     notes_html = ("<div class='panel'><h2>Editor's note</h2><ul>" + "".join(f"<li>{n}</li>" for n in notes) + "</ul></div>") if notes else ""
     related = ("<div class='panel'><h2>More on " + E(w["theme"]) + "</h2><ul>" + "".join(
         f'<li><a href="{x["slug"]}.html"{langattr(x["title"])}>{E(x["title"])}</a></li>' for x in same) + "</ul></div>") if same else ""
+    if w["theme"] == weavers["theme"]:
+        related = f"""<div class='panel'><h2>More on {E(w['theme'])}</h2><ul><li><a href="../writings.html?theme={slug(w['theme'])}#company-weavers">Everything from this research</a></li><li><a href="../books.html#company-weavers-of-bengal">The book, <em>The Company Weavers of Bengal</em></a></li></ul></div>"""
     pager = '<nav class="pager" aria-label="More writings">'
     pager += (f'<a class="prev" href="{prev_w["slug"]}.html"><small>Previous</small><span{langattr(prev_w["title"])}>{E(prev_w["title"])}</span></a>' if prev_w else "<span></span>")
     pager += (f'<a class="next" href="{next_w["slug"]}.html"><small>Next</small><span{langattr(next_w["title"])}>{E(next_w["title"])}</span></a>' if next_w else "")
@@ -323,14 +330,30 @@ def writing_row(w, prefix=""):
                  thumb_class="" if img else f"motif t-{slug(w['theme'])}")
 
 
-body = head("Writings", f"{len(writings)} essays, columns, talks and tributes, in full. Each one notes where it first appeared.") + f"""
+wv_book = next(b for b in books if b["key"] == "company-weavers-of-bengal")
+wv_rows = entry("books.html#company-weavers-of-bengal", covers.get(wv_book["key"]), wv_book["year"], wv_book["title"].split(":")[0], "Oxford University Press",
+                "The book of her doctorate: how the Company organised cloth production in Bengal, and what it did to the weavers.", ["Book"], {}, thumb_class="")
+wv_rows += "".join(writing_row(w) for w in writings if w["theme"] == weavers["theme"])
+wv_rows = wv_rows.replace("<li data-item", "<li")
+wv_section = f"""
+<section class="section weavers" id="company-weavers"><div class="wrap">
+  <h2 class="section-title">{E(weavers['theme'])}</h2>
+  <p class="lede">{E(weavers['intro'])}</p>
+  <ul class="list">{wv_rows}</ul>
+  <h3>Other papers from this research</h3>
+  <ul class="cites">{''.join(f'<li>{E(t)}<span>{E(src)}</span></li>' for t, src in weavers['also'])}</ul>
+  <p class="aside-note">See also <a href="writings/traditional-chakma-weaves.html">Traditional Chakma Weaves</a>, the <a href="timeline.html#d1970">Oxford years</a> in her timeline, and her supervisor <a href="connections.html#tapan-raychaudhuri">Tapan Raychaudhuri</a>.</p>
+</div></section>"""
+
+
+body = head("Writings", f"{len(writings)} essays, columns, talks and tributes. Each one notes where it first appeared.") + f"""
 <div class="wrap">
   {toolbar('Search titles, publications, topics…', chips('theme', 'Theme', themes_present, theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
   <ul class="list" data-filter-list>{''.join(writing_row(w) for w in writings)}</ul>
   <p class="empty" data-empty>Nothing matches — try another word or clear a filter.</p>
   <p class="aside-note">Scans of her newspaper columns are under <a href="articles.html">Articles</a>. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
-</div>"""
-page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain, in full.")
+</div>{wv_section}"""
+page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain.")
 
 
 # ── Articles / interviews ───────────────────────────────────────────────────
@@ -442,7 +465,7 @@ for i, b in enumerate(books):
     <p class="book-by">{E(b['authors'])}</p>
     <p class="book-desc">{E(b['description'])}</p>
     <p class="book-pub">{E(b['publisher'])}{' · ISBN ' + E(b['isbn']) if b.get('isbn') else ''}</p>
-    <div class="book-links">{book_links(b, 'link-btn')}</div>
+    <div class="book-links">{book_links(b, 'link-btn')}{'<a class="link-btn ghost" href="writings.html?theme=the-company-weavers#company-weavers">Papers from this research</a>' if b['key'] == 'company-weavers-of-bengal' else ''}</div>
   </div>
 </article>""")
 body = head("Books", "Her books, the volumes she edited, and books that carry her chapters and forewords. The texts are not reproduced here; follow the links to buy a copy or find one in a library.") + f"""
@@ -485,7 +508,7 @@ for ev in timeline:
     img = image_for(ev.get("image"))
     lk = ev.get("link")
     rel_html = (f'<a class="tl-link" href="{E(lk["href"])}"{langattr(lk["label"])}>{"See" if lk["href"].startswith("photos") else "Read more"}: {E(lk["label"])} →</a>'
-                if lk and ((lk["href"].startswith("writings/") and lk["href"][9:-5] in by_slug) or lk["href"].startswith(("books.html", "photos.html"))) else "")
+                if lk and ((lk["href"].startswith("writings/") and lk["href"][9:-5] in by_slug) or lk["href"].startswith(("books.html", "photos.html", "interviews/"))) else "")
     img_html = (f'<button type="button" class="tl-img g-open" data-full="{E(img["src"])}" data-caption="{E(img["alt"] + (" · " + img["credit"] if img.get("credit") else ""))}"><img src="{E(img["thumb"])}" alt="{E(img["alt"])}" loading="lazy"></button>' if img else "")
     tl_items.append(f'''<li class="tl-event s-{E(ev["strand"])}{' has-img' if img else ''}{' has-cover' if img and img.get('cover') else ''}" data-item data-strand="{E(ev["strand"])}">
   <div class="tl-card">
@@ -528,7 +551,7 @@ body = head("About Hameeda Hossain") + f"""
     <p><a class="more" href="timeline.html">Follow her life year by year →</a></p>
   </div>
   <div class="about-photos">
-    <figure class="portrait"><img src="{E(about['portrait'])}" alt="Portrait of Hameeda Hossain"></figure>
+    <figure class="portrait"><img src="{E(about['portrait'])}" alt="Portrait of Hameeda Hossain"><figcaption>Photograph: {E(about['portrait_credit'])}</figcaption></figure>
     {''.join(f'<figure class="about-photo"><img src="assets/photos/thumbs/{s}.jpg" alt="{E(photo_by[s]["caption"])}" loading="lazy"><figcaption>{E(photo_by[s]["caption"])}, {E(photo_by[s]["year"])}</figcaption></figure>' for s in ['herald-tribune-pakistan-flag', 'paris-1965-cafe'] if s in photo_by)}
   </div>
 </div></section>
@@ -578,7 +601,7 @@ for n, s in enumerate(NUMBERED, 1):
 tiles = []
 for s, t in themes_present:
     im = theme_image(t)
-    tiles.append(f'''<a class="theme-tile{'' if im else f' no-img motif t-{s}'}" href="writings.html?theme={s}">{f'<img src="{E(im["thumb"])}" alt="" loading="lazy">' if im else ''}<span class="tt-shade"></span><span class="tt-text"><span class="tt-name">{E(t)}</span><span class="tt-n">{theme_counts[s]} {'piece' if theme_counts[s] == 1 else 'pieces'}</span></span></a>''')
+    tiles.append(f'''<a class="theme-tile{'' if im else f' no-img motif t-{s}'}" href="writings.html?theme={s}">{f'<img src="{E(im["thumb"])}" alt="" loading="lazy">' if im else ''}<span class="tt-shade"></span><span class="tt-text"><span class="tt-name">{E(t)}</span><span class="tt-n">{'Book and papers' if t == weavers['theme'] else f"{theme_counts[s]} {'piece' if theme_counts[s] == 1 else 'pieces'}"}</span></span></a>''')
 
 film = [p for p in photos if p["slug"] != "portrait"][:12]
 filmstrip = "".join(f'<figure><img src="assets/photos/thumbs/{p["slug"]}.jpg" alt="{E(p["caption"])}" loading="lazy"><figcaption>{E(p.get("year"))}</figcaption></figure>' for p in film)
@@ -594,7 +617,7 @@ body = f"""
     <p class="lede">{E(about['hero'])}</p>
     <div class="hero-actions"><a class="btn" href="writings.html">Read her writings</a><a class="btn ghost" href="timeline.html">Her life and times</a></div>
   </div>
-  <figure class="portrait"><img src="{E(about['portrait'])}" alt="Portrait of Hameeda Hossain" width="480" height="600"></figure>
+  <figure class="portrait"><img src="{E(about['portrait'])}" alt="Portrait of Hameeda Hossain" width="480" height="600"><figcaption>Photograph: {E(about['portrait_credit'])}</figcaption></figure>
 </div></section>
 
 <section class="filmstrip-band" aria-label="Photographs from her life"><div class="filmstrip">{filmstrip}</div>
@@ -654,10 +677,35 @@ if people:
     for k, l, c in present:
         items = "".join(f'<li class="cx-person"><a href="#{E(p["id"])}" data-open="{E(p["id"])}"><span class="nm">{E(p["name"])}</span><span class="rl">{E(p["role"])}</span></a></li>' for p in people if p["group"] == k)
         lists += f'<section class="cx-group-list"><h3 style="--gc:{c}"><span class="sw"></span>{E(l)}</h3><ul class="cx-people">{items}</ul></section>'
+    ids = {p["id"] for p in people}
+
+    def fam_name(name, cid):
+        return f'<a href="#{cid}" data-open="{cid}">{E(name)}</a>' if cid in ids else E(name)
+
+    def fam(n, cls=""):
+        """One person: name, partner, what they do, a link of their own, then their children."""
+        ext = n.get("link", "").startswith("http")
+        h = f'<span class="ft-name">{fam_name(n["name"], n.get("circle"))}</span>'
+        if n.get("spouse"):
+            h += f'<span class="ft-with">with {fam_name(n["spouse"], n.get("spouse_circle"))}</span>'
+        if n.get("role"):
+            h += f'<span class="ft-role">{E(n["role"])}</span>'
+        if n.get("link"):
+            h += f'<a class="ft-link" href="{E(n["link"])}"{' target="_blank" rel="noopener"' if ext else ''}>{E(n["label"])}{' ↗' if ext else ''}</a>'
+        kids = f'<ul>{"".join(fam(k) for k in n["children"])}</ul>' if n.get("children") else ""
+        return f'<li class="{cls}"><div class="ft-card">{h}</div>{kids}</li>'
+
+    tree = f"""
+<section class="ft" id="family-tree"><div class="wrap">
+  <h2 class="section-title">Family tree</h2>
+  <ul class="ft-elders">{''.join(fam(n) for n in family['elders'])}</ul>
+  <ul class="ft-siblings">{''.join(fam(n, 'ft-self' if n['name'] == 'Hameeda Hossain' else '') for n in family['siblings'])}</ul>
+</div></section>""" if family else ""
     body = f"""
 <section class="cx-hero"><div class="wrap">
   <h1 class="page-title">Her circle</h1>
   <p class="lede">The people Dr. Hossain has lived and worked alongside: family, friends, colleagues, co-founders and co-authors. Choose a person to see how they are connected, the work they shared, and where to read more about them.</p>
+  <a class="cx-jump" href="#family-tree">Family tree ↓</a>
 </div></section>
 <section class="cx-wrap"><div class="wrap">
   <div class="cx-tools">
@@ -673,6 +721,7 @@ if people:
     <aside class="cx-panel" aria-live="polite"><p class="cx-panel-empty"><strong>Choose a person</strong>Hover over a name to see their links, or click to read how they are connected to Dr. Hossain.</p></aside>
   </div>
 </div></section>
+{tree}
 <section class="cx-all"><div class="wrap"><h2 class="section-title">Everyone on the map</h2>{lists}</div></section>
 <script type="application/json" id="people-data">{payload}</script>
 <script src="assets/connections.js?v={ver('assets/connections.js')}" defer></script>"""

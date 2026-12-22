@@ -495,3 +495,44 @@ a.row:hover .row-title { color: var(--accent); }
 .cx-dot { width: clamp(18px, 2.5vw, 27px); font-size: clamp(.42rem, .7vw, .58rem); border-width: 1.5px; }
 .cx-name { --off: clamp(11px, 1.6vw, 17px); font-size: clamp(.52rem, .9vw, .72rem); }
 .cx-glabel { font-size: 12px; }
+
+/* ── Portrait credit ── */
+.portrait:has(figcaption) { margin-bottom: 3.2rem; }
+.portrait figcaption { position: absolute; top: 100%; left: 0; margin-top: 22px; font-size: .78rem; color: var(--muted); }
+
+/* ── The Company Weavers (section on Writings) ── */
+.weavers { margin-top: 3rem; border-top: 1px solid var(--rule); scroll-margin-top: 70px; }
+.weavers h3 { font-size: 1.3rem; margin: 2rem 0 .4rem; }
+.cites { list-style: none; padding: 0; margin: 0; }
+.cites li { font-family: var(--serif); font-size: 1.1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+.cites li span { display: block; font-family: var(--sans); font-size: .84rem; color: var(--muted); margin-top: .15rem; }
+
+/* ── Family tree (section on Her circle) ── */
+.cx-jump { color: #d2b07a; font-size: .93rem; text-decoration: none; }
+.cx-jump:hover { text-decoration: underline; }
+.ft { padding: 3.5rem 0 1rem; scroll-margin-top: 60px; }
+.ft ul { list-style: none; margin: 0; padding: 0; }
+.ft li { position: relative; }
+.ft-card { padding: .55rem 0; }
+.ft-name { display: block; font-family: var(--serif); font-size: 1.12rem; line-height: 1.25; }
+.ft-name a, .ft-with a { text-decoration: none; }
+.ft-name a:hover, .ft-with a:hover { color: var(--accent); }
+.ft-with, .ft-role { display: block; font-size: .8rem; line-height: 1.4; color: var(--muted); margin-top: .15rem; }
+.ft-role { color: var(--ink-2); }
+.ft-link { display: inline-block; font-size: .78rem; margin-top: .2rem; }
+.ft-elders { text-align: center; max-width: 26rem; margin: 1.5rem auto 0 !important; }
+.ft-elders > li::after { content: ""; display: block; width: 1px; height: 26px; background: var(--gold); margin: 0 auto; }
+.ft-siblings > li > .ft-card { border-top: 2px solid var(--gold); padding-top: .8rem; }
+.ft-siblings > li > .ft-card .ft-name { font-size: 1.25rem; }
+.ft-self > .ft-card { border-top-color: var(--accent) !important; }
+.ft-self > .ft-card > .ft-name { color: var(--accent); }
+.ft-siblings ul { border-left: 1px solid var(--rule); padding-left: 1rem; margin: .2rem 0 .6rem; }
+.ft-siblings ul > li::before { content: ""; position: absolute; left: -1rem; top: 1.25rem; width: .65rem; height: 1px; background: var(--rule); }
+.ft-siblings { display: grid; gap: 1.4rem 1.6rem; }
+@media (min-width: 640px) { .ft-siblings { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) {
+  .ft-siblings { grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 1.35fr); gap: 0; }
+  .ft-siblings > li { padding-right: 1.3rem; }
+  .ft-siblings > li > .ft-card { margin-right: -1.3rem; padding-right: 1.3rem; min-height: 9.5rem; }
+  .ft-siblings > li:last-child, .ft-siblings > li:last-child > .ft-card { padding-right: 0; margin-right: 0; }
+}

@@ -1,0 +1,148 @@
+{
+ "elders": [
+  {
+   "name": "Ghulam Fatima Shaikh",
+   "role": "Founded a girls' school in Hyderabad, Sindh",
+   "circle": "ghulam-fatima-shaikh",
+   "spouse": "Shaikh Shamsuddin"
+  },
+  {
+   "name": "Mariam Akhund",
+   "role": "Raised six children between Hyderabad and Karachi",
+   "circle": "mariam-akhund",
+   "spouse": "Judge Akhund",
+   "spouse_circle": "father-akhund"
+  }
+ ],
+ "siblings": [
+  {
+   "name": "Iqbal Akhund",
+   "role": "Diplomat and writer",
+   "link": "https://en.wikipedia.org/wiki/Iqbal_Akhund",
+   "label": "Wikipedia",
+   "circle": "iqbal-akhund",
+   "spouse": "Lala",
+   "children": [
+    {
+     "name": "Erik Akhund",
+     "role": "Business executive"
+    },
+    {
+     "name": "Dr. Birjis Akhund",
+     "role": "Medical doctor"
+    },
+    {
+     "name": "Javed Akhund",
+     "role": "Banker"
+    },
+    {
+     "name": "Roshanara Akhund",
+     "role": "Designer"
+    }
+   ]
+  },
+  {
+   "name": "Rasheeda Husain",
+   "role": "Teacher, broadcaster and translator",
+   "link": "https://oup.com.pk/media/pages/pressrelease/2010pr13.html",
+   "label": "Footprints in Time (OUP)",
+   "circle": "rasheeda-husain",
+   "spouse": "Akhlaque Hussain",
+   "children": [
+    {
+     "name": "Aasia Hussain",
+     "role": "Architect"
+    },
+    {
+     "name": "Zain Hussain"
+    }
+   ]
+  },
+  {
+   "name": "Khursheed Erfan Ahmed",
+   "role": "Educator and counsellor; co-founder of ASK",
+   "link": "https://www.thedailystar.net/opinion/views/news/khursheed-erfan-ahmed-legacy-built-justice-education-and-compassion-4240366",
+   "label": "Tribute, The Daily Star",
+   "circle": "khursheed-erfan-ahmed",
+   "spouse": "Erfan Ahmed",
+   "children": [
+    {
+     "name": "Fauzia Erfan Ahmed",
+     "role": "Sociologist, Miami University, Ohio",
+     "link": "https://miamioh.edu/profiles/cas/fauzia-ahmed.html",
+     "label": "University profile"
+    },
+    {
+     "name": "Humaira Erfan Ahmed"
+    }
+   ],
+   "spouse_circle": "erfan-ahmed"
+  },
+  {
+   "name": "Dr. Feroze Akhund",
+   "role": "Medical doctor",
+   "circle": "feroze-akhund",
+   "spouse": "Nuzhat",
+   "children": [
+    {
+     "name": "Dr. Laila Akhund",
+     "role": "Medical doctor"
+    },
+    {
+     "name": "Ramiq Akhund",
+     "role": "Publishing"
+    }
+   ]
+  },
+  {
+   "name": "Rafiq Akhund",
+   "circle": "rafiq-akhund",
+   "spouse": "Zenobia"
+  },
+  {
+   "name": "Hameeda Hossain",
+   "role": "Historian, writer and human rights defender",
+   "link": "about.html",
+   "label": "About her",
+   "spouse": "Kamal Hossain",
+   "children": [
+    {
+     "name": "Sara Hossain",
+     "role": "Barrister",
+     "link": "https://en.wikipedia.org/wiki/Sara_Hossain",
+     "label": "Wikipedia",
+     "circle": "sara-hossain",
+     "spouse": "David Bergman, journalist",
+     "children": [
+      {
+       "name": "Laleh"
+      },
+      {
+       "name": "Zizou"
+      }
+     ]
+    },
+    {
+     "name": "Dina Hossain",
+     "role": "Documentary filmmaker and teacher",
+     "link": "https://ghea21.bard.edu/global-learning/faculty/all-faculty-profiles/dina-hossain.html",
+     "label": "Faculty profile",
+     "circle": "dina-hossain",
+     "spouse": "Graham Judd, documentary producer",
+     "children": [
+      {
+       "name": "Samir"
+      },
+      {
+       "name": "Anya"
+      },
+      {
+       "name": "Meera"
+      }
+     ]
+    }
+   ],
+   "spouse_circle": "kamal-hossain"
+  }
+ ]
+}
