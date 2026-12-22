@@ -596,7 +596,7 @@ a.row:hover .row-title { color: var(--accent); }
 .wv-n { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
 .wv-items a:hover .wv-t { color: var(--accent); }
 @media (max-width: 599px) { .wv { padding-block: 1.3rem; } .wv-items { gap: .6rem; } .wv-items a { grid-template-columns: 38px 1fr; } .wv-img { width: 38px; height: 50px; } }
-@media (min-width: 600px) and (max-width: 859px) { .wv-items { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 600px) { .wv-items { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 860px) { .wv { grid-template-columns: 1fr 1fr; align-items: center; } }
 
 /* portraits in Her circle */

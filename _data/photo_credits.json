@@ -25,18 +25,6 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Anissuzaman_1_(cropped).jpg"
  },
- "asaduzzaman-noor": {
-  "kind": "open",
-  "credit": "Biswarup Ganguly",
-  "license": "CC BY 3.0",
-  "license_url": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Asaduzzaman_Noor_-_Kolkata_2016-02-02_0545_(cropped).JPG"
- },
- "ashfaq-swapan": {
-  "kind": "credit",
-  "credit": "The Daily Star",
-  "source": "https://www.thedailystar.net/author/ashfaque-swapan"
- },
  "asma-jahangir": {
   "kind": "open",
   "credit": "Simon Fraser University",
@@ -110,18 +98,13 @@
  },
  "hameeda-hossain": {
   "kind": "credit",
-  "credit": "Shahidul Alam",
-  "source": "https://www.shahidulalam.com/"
+  "credit": "The Daily Star",
+  "source": "https://www.thedailystar.net/opinion/news/we-still-have-lot-more-do-equality-2088869"
  },
  "helen-hiett-waller": {
   "kind": "credit",
   "credit": "Pekin Public Library",
   "source": "https://pekinpubliclibrary.org/helen-hiett-waller-of-pekin-intrepid-war-correspondent/"
- },
- "imtiaz-ahmed": {
-  "kind": "credit",
-  "credit": "Berkley Center, Georgetown University",
-  "source": "https://berkleycenter.georgetown.edu/people/imtiaz-ahmed"
  },
  "inder-kumar-gujral": {
   "kind": "open",
@@ -205,13 +188,6 @@
   "kind": "album",
   "credit": "Zubaida Shaikh"
  },
- "marty-chen": {
-  "kind": "open",
-  "credit": "President's Secretariat",
-  "license": "GODL-India",
-  "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
-  "source": "https://commons.wikimedia.org/wiki/File:Martha_Chen.jpg"
- },
  "meghna-guhathakurta": {
   "kind": "credit",
   "credit": "Conference on World Affairs, University of Colorado Boulder",
@@ -226,11 +202,6 @@
   "kind": "credit",
   "credit": "The Daily Star",
   "source": "https://www.thedailystar.net/node/3945811"
- },
- "naila-kabeer": {
-  "kind": "credit",
-  "credit": "nailakabeer.net",
-  "source": "https://nailakabeer.net/"
  },
  "niaz-zaman": {
   "kind": "open",
@@ -263,10 +234,6 @@
   "license_url": "https://creativecommons.org/licenses/by/2.5",
   "source": "https://commons.wikimedia.org/wiki/File:Quamrul_Hassan.jpg"
  },
- "rafiq-akhund": {
-  "kind": "album",
-  "credit": "Dr. Hossain's albums, as a child"
- },
  "rasheeda-husain": {
   "kind": "credit",
   "credit": "Oxford University Press Pakistan",
@@ -297,8 +264,9 @@
   "source": "https://cpd.org.bd/remembering-roushan-jahan-my-sister-teacher-comrade/"
  },
  "salma-sobhan": {
-  "kind": "album",
-  "credit": "Dr. Hossain's albums"
+  "kind": "credit",
+  "credit": "Banglapedia",
+  "source": "https://en.banglapedia.org/index.php/Sobhan,_Salma"
  },
  "sara-hossain": {
   "kind": "open",
@@ -310,13 +278,6 @@
  "shaikh-shamsuddin": {
   "kind": "album",
   "credit": "Zubaida Shaikh"
- },
- "shireen-huq": {
-  "kind": "open",
-  "credit": "Press Information Department",
-  "license": "Public domain",
-  "license_url": "",
-  "source": "https://commons.wikimedia.org/wiki/File:Shireen_Huq.jpg"
  },
  "shirin-akhter": {
   "kind": "open",
@@ -345,13 +306,6 @@
   "license": "CC BY 3.0",
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Tapan_RayChaudhuri_2009_Dhaka.JPG"
- },
- "tareque-masud": {
-  "kind": "open",
-  "credit": "Rossi101",
-  "license": "CC BY-SA 3.0",
-  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Tareque_Masud_Syl.jpg"
  },
  "vina-mazumdar": {
   "kind": "open",

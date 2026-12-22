@@ -298,6 +298,8 @@ for i, w in enumerate(writings):
     if w.get("publication"):
         link = f' <a href="{E(w["source_url"])}" rel="noopener" target="_blank">Read the original ↗</a>' if w.get("source_url") else ""
         verb = "" if re.match(r"(?i)(written|prepared|delivered|reprinted|bangla edition|syed|sahr|south asian|bdi)", w["publication"]) else "First published in "
+        if w.get("clipping"):
+            link += f' <a href="../{E(w["clipping"])}">See the printed page</a>'
         src = f'<p class="source-note">{verb}{E(w["publication"])}.{link}</p>'
     notes = ([E(w["author_note"])] if w.get("author_note") else []) + [E(n) for n in (w.get("editorial_notes") or [])]
     notes_html = ("<div class='panel'><h2>Editor's note</h2><ul>" + "".join(f"<li>{n}</li>" for n in notes) + "</ul></div>") if notes else ""
@@ -339,11 +341,15 @@ for i, w in enumerate(writings):
 theme_counts = {}
 for w in writings:
     theme_counts[slug(w["theme"])] = theme_counts.get(slug(w["theme"]), 0) + 1
+for a in articles:
+    if a.get("theme"):
+        theme_counts[slug(a["theme"])] = theme_counts.get(slug(a["theme"]), 0) + 1
 themes_present = [(slug(t), t) for t in THEMES if slug(t) in theme_counts]
 
 
 kind_counts = {k: sum(1 for w in writings if w["kind"] == k) for k, _ in KINDS}
-kind_counts["newspaper"] += len(articles)
+for a in articles:
+    kind_counts[a.get("kind", "newspaper")] += 1
 
 
 def writing_row(w, prefix=""):
@@ -365,6 +371,7 @@ def wv_item(href, cover, title, note):
 
 wv_items = wv_item("books.html#company-weavers-of-bengal", covers.get(wv_book["key"]), wv_book["title"].split(":")[0], f"Book, {wv_book['year']}")
 wv_items += "".join(wv_item(f"writings/{w['slug']}.html", None, w["title"], f"Research paper, {w['year']}") for w in writings if w["theme"] == weavers["theme"])
+wv_items += "".join(wv_item(a["href"], None, a["title"], f"Research paper, {a['year']}") for a in articles if a.get("theme") == weavers["theme"])
 wv_section = f"""
 <section class="weavers" id="company-weavers"><div class="wrap wv">
   <div class="wv-text">
@@ -415,14 +422,14 @@ def decades_of(items):
 
 # her newspaper articles sit in the same list as the other writings, newest first
 merged = [(ykey(w.get("date") or w.get("year")), 0, writing_row(w)) for w in writings]
-merged += [(ykey(a.get("year")), 1, archive_rows([{**a, "tag": "Newspaper column"}]).replace("<li data-item ", '<li data-item data-kind="newspaper" ', 1)) for a in articles]
+merged += [(ykey(a.get("year")), 1, archive_rows([{**a, "tag": KIND_ONE[a.get("kind", "newspaper")]}]).replace("<li data-item ", f'<li data-item data-kind="{a.get("kind", "newspaper")}" data-theme="{slug(a.get("theme", ""))}" ', 1)) for a in articles]
 writings_list = "".join(h for *_, h in sorted(merged, key=lambda m: (m[0] == 0, -m[0], m[1])))
 body = head("Writings", f"{len(writings) + len(articles)} newspaper columns, tributes, speeches, essays, reports and research papers. Each one notes where it first appeared.") + f"""{wv_section}
 <div class="wrap">
   {toolbar('Search titles, publications, topics…', chips('kind', 'Type', KINDS, kind_counts), chips('theme', 'Theme', [x for x in themes_present if x[1] not in TYPE_THEMES], theme_counts), chips('lang', 'Language', [('en', 'English'), ('bn', 'বাংলা')]))}
   <ul class="list" data-filter-list>{writings_list}</ul>
   <p class="empty" data-empty>Nothing matches — try another word or clear a filter.</p>
-  <p class="aside-note">Newspaper articles open as scans of the printed page. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
+  <p class="aside-note">Newspaper articles and some papers open as scans of the original. Many more essays are collected in <a href="books.html"><em>Claiming Our Rights</em></a> (2023).</p>
 </div>"""
 page("writings.html", "Writings", body, active="writings.html", description="Essays, columns, talks and tributes by Hameeda Hossain.")
 
@@ -508,7 +515,7 @@ gal = []
 for p in photos:
     if p["slug"] == "portrait":
         continue
-    cap = p["caption"] + (f", {p['place']}" if p.get("place") and p["place"] not in p["caption"] else "") + (f" · {p['year']}" if p.get("year") else "")
+    cap = p["caption"] + (f", {p['place']}" if p.get("place") and p["place"] not in p["caption"] else "") + (f" · {p['year']}" if p.get("year") else "") + (f" · Photo: {p['credit']}" if p.get("credit") else "")
     gal.append(f'<figure class="g-item" data-decade="{E(p.get("decade"))}"><button type="button" class="g-open" data-full="assets/photos/{p["slug"]}.jpg" data-caption="{E(cap)}"><img src="assets/photos/thumbs/{p["slug"]}.jpg" alt="{E(p["caption"])}" loading="lazy" width="{p["w"]}" height="{p["h"]}"></button><figcaption>{E(cap)}</figcaption></figure>')
 pdec = sorted({p.get("decade") for p in photos if p.get("decade")})
 body = head("Photographs", "From her personal archive: a childhood in Sindh, the 1952 Herald Tribune Forum in the United States, student years at Wellesley, and the decades of work that followed. Some names and dates are still being confirmed.") + f"""
