@@ -146,7 +146,7 @@
     if (history.replaceState) history.replaceState(null, '', location.pathname);
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openId) close(); });
-  document.querySelectorAll('.cx-person [data-open]').forEach(function (a) {
+  document.querySelectorAll('[data-open]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); open(a.getAttribute('data-open')); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
   });
 

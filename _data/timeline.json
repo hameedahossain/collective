@@ -378,7 +378,10 @@
   "image_hint": "last Forum editorial page or Dhaka, March 1971",
   "related_writing": "Memoir, Chapter 5 – Forum",
   "related_slug": "",
-  "link": null
+  "link": {
+   "href": "interviews/Annanya-16 March 2004-.pdf",
+   "label": "২৫ মার্চে ড. হামিদা হোসেন"
+  }
  },
  {
   "year": 1971,
@@ -564,7 +567,10 @@
   "image_hint": "",
   "related_writing": "Alienation of Weavers",
   "related_slug": "",
-  "link": null
+  "link": {
+   "href": "writings/the-alienation-of-weavers.html",
+   "label": "The Alienation of Weavers"
+  }
  },
  {
   "year": 1979,
