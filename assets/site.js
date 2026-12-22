@@ -45,7 +45,7 @@
   if (tl) {
     var events = Array.prototype.slice.call(tl.querySelectorAll('.tl-event'));
     var markers = Array.prototype.slice.call(tl.querySelectorAll('.tl-decade'));
-    var on = { life: true, work: true, movement: true, history: true };
+    var on = { life: true, work: true, history: true };
     function layout() {
       var side = 0;
       events.forEach(function (ev) {

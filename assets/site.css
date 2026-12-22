@@ -2,7 +2,7 @@
 :root {
   --paper: #f8f4ec; --paper-2: #efe8db; --card: #fffdf8; --ink: #1d1916; --ink-2: #3e3630; --muted: #756a5f;
   --rule: #e2d8c8; --accent: #8a2f3f; --accent-2: #a6465a; --accent-soft: #f3e3df; --gold: #b08a4a;
-  --life: #8a2f3f; --work: #2f5d62; --movement: #b06a1f; --history: #5b5470;
+  --life: #8a2f3f; --work: #2f5d62; --history: #5b5470;
   --shadow: 0 1px 2px rgba(40,25,15,.06), 0 10px 30px rgba(40,25,15,.08);
   --serif: 'EB Garamond', 'Noto Serif Bengali', Georgia, serif;
   --bn: 'Noto Serif Bengali', 'EB Garamond', serif;
@@ -303,7 +303,7 @@ a.row:hover .row-title { color: var(--accent); }
 .chip.strand .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
 .chip.strand[aria-pressed="true"] { background: var(--card); color: var(--ink); border-color: var(--c); }
 .chip.strand[aria-pressed="false"] { opacity: .5; }
-.s-life { --c: var(--life); } .s-work { --c: var(--work); } .s-movement { --c: var(--movement); } .s-history { --c: var(--history); }
+.s-life { --c: var(--life); } .s-work { --c: var(--work); } .s-history { --c: var(--history); }
 .tl-decades { display: flex; gap: .15rem; overflow-x: auto; scrollbar-width: none; }
 .tl-decades a { font-family: var(--serif); font-size: .98rem; text-decoration: none; color: var(--muted); padding: .2rem .5rem; border-radius: 4px; white-space: nowrap; }
 .tl-decades a.active, .tl-decades a:hover { color: var(--ink); background: var(--paper-2); }
@@ -338,7 +338,7 @@ a.row:hover .row-title { color: var(--accent); }
 .has-cover .tl-img img { width: auto; max-height: 220px; object-fit: contain; filter: none; box-shadow: var(--shadow); }
 .tl-link { display: inline-block; margin-top: .8rem; font-size: .85rem; color: var(--accent); text-decoration: none; }
 .tl-link:hover { text-decoration: underline; }
-.s-history .tl-card, .s-movement .tl-card { background: var(--paper-2); }
+.s-history .tl-card { background: var(--paper-2); }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
@@ -501,8 +501,6 @@ a.row:hover .row-title { color: var(--accent); }
 .portrait figcaption { position: absolute; top: 100%; left: 0; margin-top: 22px; font-size: .78rem; color: var(--muted); }
 
 /* ── The Company Weavers (section on Writings) ── */
-.weavers { margin-top: 3rem; border-top: 1px solid var(--rule); scroll-margin-top: 70px; }
-.weavers h3 { font-size: 1.3rem; margin: 2rem 0 .4rem; }
 .cites { list-style: none; padding: 0; margin: 0; }
 .cites li { font-family: var(--serif); font-size: 1.1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); }
 .cites li span { display: block; font-family: var(--sans); font-size: .84rem; color: var(--muted); margin-top: .15rem; }
@@ -549,7 +547,6 @@ a.row:hover .row-title { color: var(--accent); }
 .ft-self > ul { --f: 76px; }
 .ft-siblings { display: grid; gap: 2.4rem 1.6rem; }
 .ft-siblings > li > ul { max-width: 17rem; margin-left: auto; margin-right: auto; }
-.ft-credit { font-size: .78rem; color: var(--muted); text-align: center; max-width: 44rem; margin: 2.6rem auto 0; }
 @media (max-width: 999px) { .ft-siblings { margin-top: 1.2rem !important; } }
 @media (min-width: 640px) and (max-width: 999px) { .ft-siblings { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1000px) {
@@ -583,3 +580,33 @@ a.row:hover .row-title { color: var(--accent); }
 .art-fig { margin: 2rem 0; }
 .art-fig img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
 .art-fig figcaption { font-family: var(--sans); font-size: .84rem; color: var(--muted); margin-top: .5rem; }
+
+/* Company Weavers band, above the list on Writings */
+.weavers { background: var(--paper-2); border-block: 1px solid var(--rule); scroll-margin-top: 70px; margin-bottom: 1.6rem; }
+.wv { display: grid; gap: 1.4rem 3rem; padding-block: 1.8rem; }
+.wv-text h2 { font-size: 1.7rem; margin: 0 0 .5rem; }
+.wv-text p { font-family: var(--serif); font-size: 1.06rem; line-height: 1.55; margin: 0 0 .8rem; }
+.wv-text details { font-size: .88rem; }
+.wv-text summary { cursor: pointer; color: var(--accent); }
+.wv-items { list-style: none; margin: 0; padding: 0; display: grid; gap: .9rem; }
+.wv-items a { display: grid; grid-template-columns: 56px 1fr; column-gap: .9rem; text-decoration: none; align-content: center; }
+.wv-img { grid-row: span 2; width: 56px; height: 76px; display: block; }
+.wv-img img, .wv-img .motif { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wv-t { font-family: var(--serif); font-size: 1.1rem; line-height: 1.25; align-self: end; }
+.wv-n { font-size: .8rem; color: var(--muted); margin-top: .2rem; }
+.wv-items a:hover .wv-t { color: var(--accent); }
+@media (max-width: 599px) { .wv { padding-block: 1.3rem; } .wv-items { gap: .6rem; } .wv-items a { grid-template-columns: 38px 1fr; } .wv-img { width: 38px; height: 50px; } }
+@media (min-width: 600px) and (max-width: 859px) { .wv-items { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 860px) { .wv { grid-template-columns: 1fr 1fr; align-items: center; } }
+
+/* portraits in Her circle */
+.cx-dot { overflow: hidden; }
+.cx-dot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cx-node { z-index: 1; }
+.cx-node.self { z-index: 3; }
+.core-face { display: block; margin: 0 auto .7rem; width: clamp(64px, 11vw, 120px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; }
+.cx-photo { display: block; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 0 1rem; }
+.cx-person a { display: flex; gap: .9rem; align-items: center; }
+.cx-face { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; font-family: var(--serif); background: var(--paper-2); color: var(--muted); }
+.credit-list { columns: 2 20rem; column-gap: 2.5rem; padding-left: 1.1rem; }
+#credits { margin-bottom: 3rem; }

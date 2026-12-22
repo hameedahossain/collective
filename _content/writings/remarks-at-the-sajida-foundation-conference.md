@@ -9,6 +9,7 @@ source_url: "https://thefinancialexpress.com.bd/economy/growth-must-translate-in
 source_status: "verified online"
 theme: "Speeches, Talks & Lectures"
 type: "speech/address"
+kind: "speech"
 language: "English"
 summary: "Dr. Hossain draws three lessons from founding and running ASK with Salma Sobhan: rights matter, institutions grow by adapting to people's realities, and law shapes how people claim justice. She illustrates them with ASK's outreach, paralegals, fact-finding, shelter, counselling, the 'Jokhon Tokhon' drop-in school for working children, and its films and publications. She concludes that a good institution must keep learning."
 pull_quote: "A good institution must be able to learn."

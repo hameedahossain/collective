@@ -9,6 +9,7 @@ source_url: "https://www.askbd.org/ask/2014/11/02/rights-realities-latest-public
 source_status: "probable – reprint found; first publication not found"
 theme: "Human Rights, Justice & Religion"
 type: "op-ed/column"
+kind: "essay"
 language: "English"
 summary: "Argues that the failure to try Pakistani war criminals and local collaborators for the 1971 genocide and mass rape encouraged later military interference in civilian life. It links this to the indemnity law for 'Operation Clean Heart' and the deaths in military custody. It widens to the US-led war on Iraq, arguing that peace and security do not come from military power."
 pull_quote: "Pakistan expects us to forgive, but can forgiving be equated with forgetting!"

@@ -9,6 +9,7 @@ source_url: "https://epfs.thedailystar.net/TDS/2021/03/25/Bangladesh/SUP/5_13/35
 source_status: "verified online"
 theme: "Gender & Development"
 type: "op-ed/column"
+kind: "newspaper"
 language: "English"
 summary: "Argues that Bangladesh's improving statistics on women's advancement hide continuing inequality. Women still face early marriage, dowry, violence, poor wages and unequal personal laws, and different classes, religions and ethnic groups of women are affected differently. It calls for legal reform, real representation and a citizenship-based feminist politics that goes beyond piecemeal concessions."
 pull_quote: "A younger generation of feminists have taken up the challenge of citizenship."

@@ -12,9 +12,10 @@
    "name": "Mariam Akhund",
    "role": "Raised six children between Hyderabad and Karachi",
    "circle": "mariam-akhund",
-   "spouse": "Judge Akhund",
+   "spouse": "Judge Abdullah Akhund",
    "spouse_circle": "father-akhund",
-   "photo": "mariam-akhund"
+   "photo": "mariam-akhund",
+   "spouse_photo": "father-akhund"
   }
  ],
  "siblings": [
@@ -60,7 +61,8 @@
     {
      "name": "Zain Hussain"
     }
-   ]
+   ],
+   "photo": "rasheeda-husain"
   },
   {
    "name": "Khursheed Erfan Ahmed",
@@ -74,13 +76,16 @@
      "name": "Fauzia Erfan Ahmed",
      "role": "Sociologist, Miami University, Ohio",
      "link": "https://miamioh.edu/profiles/cas/fauzia-ahmed.html",
-     "label": "University profile"
+     "label": "University profile",
+     "photo": "fauzia-ahmed"
     },
     {
      "name": "Humaira Erfan Ahmed"
     }
    ],
-   "spouse_circle": "erfan-ahmed"
+   "spouse_circle": "erfan-ahmed",
+   "photo": "khursheed-erfan-ahmed",
+   "spouse_photo": "erfan-ahmed"
   },
   {
    "name": "Dr. Feroze Akhund",
@@ -96,12 +101,14 @@
      "name": "Ramiq Akhund",
      "role": "Publishing"
     }
-   ]
+   ],
+   "photo": "feroze-akhund"
   },
   {
    "name": "Rafiq Akhund",
    "circle": "rafiq-akhund",
-   "spouse": "Zenobia"
+   "spouse": "Zenobia",
+   "photo": "rafiq-akhund"
   },
   {
    "name": "Hameeda Hossain",
@@ -130,7 +137,7 @@
     {
      "name": "Dina Hossain",
      "role": "Documentary filmmaker and teacher",
-     "link": "https://ghea21.bard.edu/global-learning/faculty/all-faculty-profiles/dina-hossain.html",
+     "link": "https://www.bracu.ac.bd/about/people/dina-hossain",
      "label": "Faculty profile",
      "circle": "dina-hossain",
      "spouse": "Graham Judd, documentary producer",
@@ -144,13 +151,13 @@
       {
        "name": "Meera"
       }
-     ]
+     ],
+     "photo": "dina-hossain"
     }
    ],
    "spouse_circle": "kamal-hossain",
    "photo": "hameeda-hossain",
    "spouse_photo": "kamal-hossain"
   }
- ],
- "credit": "Photographs: the elders from a family portrait in Quetta, courtesy of Zubaida Shaikh; Sara Hossain by the U.S. Department of State, 2016; the others from Dr. Hossain's albums."
+ ]
 }
