@@ -98,8 +98,8 @@
  },
  "hameeda-hossain": {
   "kind": "credit",
-  "credit": "The Daily Star",
-  "source": "https://www.thedailystar.net/opinion/news/we-still-have-lot-more-do-equality-2088869"
+  "credit": "Shahidul Alam",
+  "source": "https://www.shahidulalam.com/"
  },
  "helen-hiett-waller": {
   "kind": "credit",
@@ -131,8 +131,9 @@
   "source": "https://niyogibooksindia.com/author/jasleen-dhamija"
  },
  "kamal-hossain": {
-  "kind": "album",
-  "credit": "Dr. Hossain's albums"
+  "kind": "credit",
+  "credit": "Dr. Kamal Hossain and Associates",
+  "source": "http://www.khossain.com"
  },
  "kamla-bhasin": {
   "kind": "open",
@@ -140,11 +141,6 @@
   "license": "CC BY-SA 4.0",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Kamla_Bhasin_in_Dhaka_Lit_Fest_2017.jpg"
- },
- "kamruddin-ahmed": {
-  "kind": "credit",
-  "credit": "The Daily Star",
-  "source": "https://www.thedailystar.net/node/3825991"
  },
  "khan-sarwar-murshid": {
   "kind": "open",
@@ -198,11 +194,6 @@
   "credit": "Bangladesh Development Initiative",
   "source": "https://bdiusa.org/munir-quddus-ph-d/"
  },
- "muyeedul-hasan": {
-  "kind": "credit",
-  "credit": "The Daily Star",
-  "source": "https://www.thedailystar.net/node/3945811"
- },
  "niaz-zaman": {
   "kind": "open",
   "credit": "Faizul Latif Chowdhury",
@@ -238,11 +229,6 @@
   "kind": "credit",
   "credit": "Oxford University Press Pakistan",
   "source": "https://oup.com.pk/media/pages/pressrelease/2010pr13.html"
- },
- "razia-khan-amin": {
-  "kind": "credit",
-  "credit": "The Daily Star",
-  "source": "https://www.thedailystar.net/books-literature/news/remembering-razia-khan-amin-the-pen-forged-generations-courage-4067841"
  },
  "rehman-sobhan": {
   "kind": "open",
