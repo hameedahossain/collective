@@ -4,14 +4,17 @@
    "name": "Ghulam Fatima Shaikh",
    "role": "Founded a girls' school in Hyderabad, Sindh",
    "circle": "ghulam-fatima-shaikh",
-   "spouse": "Shaikh Shamsuddin"
+   "spouse": "Shaikh Shamsuddin",
+   "photo": "ghulam-fatima-shaikh",
+   "spouse_photo": "shaikh-shamsuddin"
   },
   {
    "name": "Mariam Akhund",
    "role": "Raised six children between Hyderabad and Karachi",
    "circle": "mariam-akhund",
    "spouse": "Judge Akhund",
-   "spouse_circle": "father-akhund"
+   "spouse_circle": "father-akhund",
+   "photo": "mariam-akhund"
   }
  ],
  "siblings": [
@@ -39,7 +42,8 @@
      "name": "Roshanara Akhund",
      "role": "Designer"
     }
-   ]
+   ],
+   "photo": "iqbal-akhund"
   },
   {
    "name": "Rasheeda Husain",
@@ -120,7 +124,8 @@
       {
        "name": "Zizou"
       }
-     ]
+     ],
+     "photo": "sara-hossain"
     },
     {
      "name": "Dina Hossain",
@@ -142,7 +147,10 @@
      ]
     }
    ],
-   "spouse_circle": "kamal-hossain"
+   "spouse_circle": "kamal-hossain",
+   "photo": "hameeda-hossain",
+   "spouse_photo": "kamal-hossain"
   }
- ]
+ ],
+ "credit": "Photographs: the elders from a family portrait in Quetta, courtesy of Zubaida Shaikh; Sara Hossain by the U.S. Department of State, 2016; the others from Dr. Hossain's albums."
 }
